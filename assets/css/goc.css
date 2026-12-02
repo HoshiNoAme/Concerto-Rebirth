@@ -414,3 +414,22 @@ body{
   .prayer p{font-size:12.5px;}
   .lament{font-size:17px;letter-spacing:.16em;}
 }
+
+/* 成员的一句话评语（斜体、灰） */
+.mbr-q{
+  margin:0 0 12px;
+  font-style:italic;font-size:13px;letter-spacing:.03em;
+  color:var(--goc-ink-3);
+}
+/* .parts 里的二级条目（--一号机 / --二号机 这种） */
+.parts .sub{list-style:none;margin:9px 0 0;padding:0;}
+.parts .sub li{
+  position:relative;padding:2px 0 2px 16px;
+  border-bottom:0;font-size:12.5px;line-height:1.85;color:var(--goc-ink-3);
+}
+.parts .sub li::before{
+  content:"–";
+  position:absolute;left:2px;top:3px;
+  width:auto;height:auto;background:none;
+  color:var(--goc-line-2);font-size:12px;
+}

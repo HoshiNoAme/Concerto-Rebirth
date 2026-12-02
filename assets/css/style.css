@@ -1698,3 +1698,23 @@ a.pcard:hover .pc-n{color:var(--fg-bright);text-shadow:var(--glow);}
   .zones .zh-row{grid-template-columns:60px minmax(0,1fr) 70px;}
   .zones .zd{display:none;}
 }
+
+/* 主页头部的大徽记：压暗、底部切出框外、和字叠在一起 */
+.hero .hero-mark{
+  position:absolute;
+  right:-34px;
+  bottom:-40px;
+  width:min(40%,356px);
+  opacity:.12;
+  pointer-events:none;
+  user-select:none;
+}
+.hero .eyebrow,
+.hero h1,
+.hero .lede,
+.hero .meta,
+.hero .motto{position:relative;z-index:1;}
+
+@media (max-width:720px){
+  .hero .hero-mark{width:56%;right:-46px;bottom:-52px;opacity:.08;}
+}

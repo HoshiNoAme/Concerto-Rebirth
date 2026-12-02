@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>蛇之手 · 武装小组“环流”</title>
+<link rel="stylesheet" href="assets/css/shl.css">
+<!--
+  ============================================================
+  蛇之手 / 被放逐者之图书馆 版式
+  ------------------------------------------------------------
+  结构：
+      徽记 + 顶栏 → 书架横带 → 抬头（索书号 + 标题 + 出处）
+      → 概要 → 情报 → 详细信息与成员配置 → 借阅卡 → 标签署名
+
+    · 样式表：assets/css/shl.css
+    · 徽记：assets/img/shlogo.png（黑线稿透明底，用 filter 染成灯火金）
+    · 三个专属组件：
+        书架横带  .shl-shelf
+        旁注      .shl-margin（页边）/ .shl-note（行内）
+        借阅卡    .shl-card
+    · 注音写法：<ruby>同胞的词<rt>狱卒的词</rt></ruby>
+    · 首字下沉：第一段加 class="drop"
+  ============================================================
+-->
+</head>
+<body class="shl">
+
+<div class="shl-page">
+
+  <!-- ================= 顶栏 ================= -->
+  <header class="shl-top">
+    <img class="mark" src="assets/img/shlogo.png" alt="蛇之手徽记">
+    <div class="org">蛇之手</div>
+    <div class="en">THE SERPENT&#39;S HAND</div>
+    <div class="lib">
+      被放逐者之图书馆
+      <i>THE WANDERERS&#39; LIBRARY</i>
+    </div>
+  </header>
+
+  <!-- ================= 书架 ================= -->
+  <div class="shl-shelf"></div>
+
+  <!-- ================= 抬头 ================= -->
+  <div class="shl-doc">
+    <div class="callno">
+      索书号
+      <b>WL-SH-19806</b>
+    </div>
+    <h1>武装小组：“环流”</h1>
+    <div class="sub">其它名字：那些士兵，愚者，异端</div>
+
+    <div class="meta">
+      <span>藏书来源 <b>第四区-第三万二千零三十一号书架-第92号藏书</b></span>
+      <span>抄写者 <b>I.V.</b></span>
+      <span>页数 <b>1</b></span>
+      <span>抄写日期 <b>7/12/2021</b></span>
+    </div>
+  </div>
+
+  <!-- ================= 概要 ================= -->
+  <div class="shl-body">
+    <article class="shl-prose">
+      <p class="drop">武装小组“环流”由那些最勇敢的同胞们组成，在<a href="tr-001.html">协议</a>签订后，他们将代表图书馆和蛇之手回到地球，为了其余还没完全认可我们崇高理想的同胞们而战斗。</p>
+    </article>
+
+    <aside class="shl-margin">
+      <p>他们不常回来。但每一次回来，书架上都多一层灰。</p>
+      <p>别把这些话读给狱卒听。</p>
+    </aside>
+  </div>
+
+  <!-- ================= 情报 ================= -->
+  <h3 class="sec-title" style="display:none">—</h3>
+  <div class="shl-info" style="margin-top:40px;">
+    <div class="r">
+      <div class="k">特性</div>
+      <div class="v">他们和我们一样。</div>
+    </div>
+    <div class="r">
+      <div class="k">对策</div>
+      <div class="v">他们不常回到图书馆，但<ruby>我们<rt>蛇之手</rt></ruby>尽可能应该给予帮助，不要忘记他们永远是我们的亲人和朋友。</div>
+    </div>
+    <div class="r">
+      <div class="k">装备</div>
+      <div class="v">我们之中有一些善于使用<ruby>魔法<rt>奇术学</rt></ruby>的朋友为他们准备了可以抵御其他魔法和他们灵魂的长袍，<ruby>焚书人<rt>全球超自然联盟</rt></ruby>也为他们准备了一些装备。</div>
+    </div>
+  </div>
+
+  <!-- ================= 成员 ================= -->
+  <div class="shl-mem">
+    <h3>T.O.<span class="alias">“拓扑”</span></h3>
+    <p>T.O.有<ruby>操作现实的能力<rt>现实扭曲者</rt></ruby>，而且对自己的能力掌控的很好，以敌人意料不到的方式给予突袭。他主导了空间折跃技术的研发，可以较为熟练的撕开小型空间通道，但对身体有损伤。</p>
+    <div class="q">“对象装备了一把战术弩，仅有三支箭，箭头由<a href="q1280.html">Q1280共相合金</a>制造，涂抹了<a href="https://scp-wiki-cn.wikidot.com/scp-906">SCP-906</a>分泌物，这三支箭在射出后仍然可以被现实扭曲控制以反复杀伤。”</div>
+  </div>
+
+  <div class="shl-mem">
+    <h3>G.N.<span class="alias">“幽魂”</span></h3>
+    <p>G.N.曾经为<ruby>狱卒<rt>SCP基金会</rt></ruby>服务，但之后成为了我们坚定的战友。G.N.的<ruby>伤口和损伤恢复速度很快<rt>再生者</rt></ruby>。R.P.曾为他的猎枪祷告，<ruby>远见的机械神灵<rt>破碎之神</rt></ruby>回应了请求，并将精准的伟力赐予了他和他的猎枪。</p>
+    <div class="q">“对象装备有一把由机械结构构成的异常猎枪，弹药填装了纯混沌拟合液。”</div>
+  </div>
+
+  <div class="shl-mem">
+    <h3>P.H.<span class="alias">“相位”</span></h3>
+    <p>P.H.是一个年轻的魔法师，他热爱着他的魔法。老师Y.L.曾送给他一根<a href="https://scp-wiki-cn.wikidot.com/scp-3277">巫师的法杖</a>，他使用这根法杖来使用火焰的魔法。</p>
+    <p>他天赋异禀，年纪轻轻就成为了图书馆中著名的魔法师，他用魔法从狱卒手里救下几个同胞的事迹也是令人津津乐道的话题。</p>
+    <p class="shl-note">旁注：P.H.是个勤奋的小伙子。好孩子！</p>
+  </div>
+
+  <div class="shl-mem">
+    <h3><a href="https://scp-wiki-cn.wikidot.com/scp-105">I.S.“鸢尾”</a></h3>
+    <p>I.S.曾是狱卒们最珍视的<ruby>囚徒<rt>收容物</rt></ruby>之一，在<ruby>黑色的背叛<rt>MTF-Omega-7事件</rt></ruby>后，狱卒们试图将她重新关进更深的监牢，但她借助光影的缝隙，成功逃到了图书馆。如今，她将用自己的能力帮助更多尚处于苦难之中的同胞。</p>
+    <p class="shl-note">旁注02：她的相机太旧了，我修了修，现在和新的没两样了，我应该没有把它搞坏。</p>
+    <p class="shl-note re">Re：旁注02：你真的没搞坏！太神奇了！</p>
+  </div>
+
+  <!-- ================= 借阅记录 ================= -->
+  <div class="shl-card">
+    <div class="hd">借 阅 记 录</div>
+    <div class="row"><span class="d">借出</span><span class="v">█/██/████</span></div>
+    <div class="row"><span class="d">归还</span><span class="v">██/██/████</span></div>
+    <div class="row"><span class="d">借阅者</span><span class="v">L.S.</span></div>
+    <div class="row"><span class="d">备注</span><span class="v">给同胞们的公告，告诉大家我们的勇士们出征了。</span></div>
+  </div>
+
+  <!-- ================= 页脚 ================= -->
+  <div class="shl-foot">
+    <div class="tags">
+      <span>[角色]</span>
+      <span>[次要角色]</span>
+      <span>[非完全原创]</span>
+      <span>[蛇之手]</span>
+      <span>[武装小组环流]</span>
+      <span>[被放逐者之图书馆]</span>
+    </div>
+    <div class="by">SCP-105：<a href="https://scp-wiki-cn.wikidot.com/scp-105">鸢尾</a></div>
+  </div>
+
+</div><!-- /shl-page -->
+
+<div class="shl-back">
+  <a href="personnel.html">← 返回 SCP 基金会 相关人员档案</a>
+</div>
+
+</body>
+</html>

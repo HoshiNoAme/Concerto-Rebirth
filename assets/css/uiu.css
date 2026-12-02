@@ -1,0 +1,274 @@
+/* ============================================================
+   特异事故处（UIU）专属版式 —— uiu.css
+   ------------------------------------------------------------
+   视觉设定：联邦档案纸 + 打字机油墨 + 黄铜点缀
+     · 底色做旧纸 #ece7db，正文 Courier 系
+     · 顶栏近黑，下面一条黄铜细线
+     · 使命宣言「忠诚 勇敢 正直」做成三格带（对应 FIDELITY / BRAVERY / INTEGRITY）
+     · 右上角一枚斜放的印章，纯装饰
+   只为 UIU 页面加载，不引 style.css。
+   ============================================================ */
+
+:root{
+  --u-paper:#ece7db;
+  --u-paper-2:#e4dece;
+  --u-ink:#1b1a17;
+  --u-ink-2:#2b2924;
+  --u-ink-3:#5f5a4e;
+  --u-line:#c6beaa;
+  --u-line-2:#d9d2c0;
+  --u-brass:#8a6a2f;
+  --u-brass-2:#a8873f;
+  --u-dark:#171614;
+  --u-dark-2:#232019;
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+
+body.uiu{
+  margin:0;
+  background:var(--u-paper);
+  color:var(--u-ink);
+  /* 中文显式指定宋体系，别让它落到默认无衬线——小字号下会糊 */
+  font-family:"Courier New",Consolas,"SimSun","宋体","Songti SC","Noto Serif CJK SC",monospace;
+  font-size:14.5px;
+  line-height:1.95;
+  background-image:repeating-linear-gradient(0deg, rgba(27,26,23,.022) 0 1px, transparent 1px 28px);
+}
+
+.uiu-page{
+  max-width:980px;
+  margin:0 auto;
+  background:var(--u-paper);
+  box-shadow:0 0 0 1px var(--u-line), 0 20px 60px rgba(0,0,0,.16);
+}
+.uiu-page .in{max-width:880px;margin:0 auto;padding:0 32px;}
+
+/* ================= 顶栏 ================= */
+.uiu-top{
+  background:var(--u-dark);
+  color:#efe9dc;
+  border-bottom:2px solid var(--u-brass);
+}
+.uiu-top .in{
+  display:flex;align-items:center;gap:18px;
+  padding-top:20px;padding-bottom:20px;
+}
+.uiu-top .seal{
+  flex:none;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--u-brass-2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;letter-spacing:.14em;color:var(--u-brass-2);
+}
+/* 真徽记：原图是黑线稿 + 不透明白底，深底上反相 + screen 混合，
+   白底吃掉、线条变白，不留圆盘 */
+.uiu-top .mark-sm{
+  flex:none;width:52px;height:auto;
+  filter:invert(1);
+  mix-blend-mode:screen;
+  opacity:.88;
+}
+.uiu-top .org{
+  font-size:16px;letter-spacing:.18em;color:#f2ecdf;
+}
+.uiu-top .en{
+  margin-top:3px;
+  font-size:9.5px;letter-spacing:.18em;color:#9d968a;
+}
+
+/* ================= 使命宣言 ================= */
+.uiu-motto{
+  background:var(--u-paper-2);
+  border-bottom:1px solid var(--u-line);
+}
+.uiu-motto .in{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  padding:0;
+}
+.uiu-motto .it{
+  padding:14px 0 13px;
+  text-align:center;
+  border-right:1px solid var(--u-line);
+}
+.uiu-motto .it:last-child{border-right:0;}
+.uiu-motto .it b{
+  display:block;
+  font-size:15px;letter-spacing:.5em;text-indent:.5em;
+  color:var(--u-brass);font-weight:700;
+}
+.uiu-motto .it span{
+  display:block;margin-top:4px;
+  font-size:9px;letter-spacing:.24em;color:var(--u-ink-3);
+}
+
+/* ================= 正文 ================= */
+.uiu-sheet{padding:40px 0 46px;overflow:hidden;}
+
+.uiu-doc{position:relative;padding-right:150px;z-index:1;}
+.uiu-doc h1{
+  margin:0;position:relative;z-index:1;
+  font-size:26px;line-height:1.4;letter-spacing:.04em;
+  color:var(--u-ink);
+}
+.uiu-doc h1 .code{
+  color:var(--u-brass);
+  letter-spacing:.06em;
+}
+.uiu-doc .sub{
+  margin-top:8px;position:relative;z-index:1;
+  font-size:11px;letter-spacing:.16em;color:var(--u-ink-3);
+}
+/* 徽记水印：放大、低透明度、从右上角探进来一半，压在标题上 */
+.uiu-doc .mark{
+  position:absolute;
+  right:-164px;
+  top:-158px;
+  width:660px;
+  height:auto;
+  opacity:.075;
+  pointer-events:none;
+  user-select:none;
+  z-index:0;
+}
+
+/* ================= 表格化的抬头信息 ================= */
+.uiu-meta{
+  width:100%;
+  margin-top:26px;
+  border-collapse:collapse;
+  border-top:1px solid var(--u-ink);
+  border-bottom:1px solid var(--u-ink);
+}
+.uiu-meta th,
+.uiu-meta td{
+  padding:9px 12px;
+  font-size:12.5px;
+  text-align:left;
+  vertical-align:top;
+  border-bottom:1px solid var(--u-line-2);
+}
+.uiu-meta tr:last-child th,
+.uiu-meta tr:last-child td{border-bottom:0;}
+.uiu-meta th{
+  width:110px;
+  font-weight:400;
+  letter-spacing:.16em;
+  color:var(--u-ink-3);
+  background:var(--u-paper-2);
+  border-right:1px solid var(--u-line);
+}
+
+/* ================= 章节 ================= */
+.uiu-sec{margin-top:36px;}
+.uiu-sec h2{
+  margin:0 0 14px;
+  padding-bottom:7px;
+  border-bottom:1px solid var(--u-line);
+  font-size:13px;font-weight:700;letter-spacing:.26em;
+  color:var(--u-ink);
+}
+.uiu-sec h2::after{
+  content:"";
+  display:inline-block;
+  width:5px;height:5px;
+  margin-left:10px;
+  background:var(--u-brass);
+  vertical-align:2px;
+}
+.uiu-sec p{
+  margin:0 0 .95em;
+  font-size:14px;
+  line-height:2;
+  color:var(--u-ink-2);
+}
+.uiu-sec p:last-child{margin-bottom:0;}
+
+/* ================= 成员 ================= */
+.uiu-mbr{
+  margin-top:26px;
+  padding-top:18px;
+  border-top:1px dashed var(--u-line);
+}
+.uiu-mbr:first-of-type{border-top:0;padding-top:0;}
+.uiu-mbr h3{
+  margin:0 0 12px;
+  font-size:14.5px;letter-spacing:.08em;
+  color:var(--u-ink);
+}
+.uiu-mbr h3 .id{
+  color:var(--u-brass);
+  margin-left:8px;
+  letter-spacing:.06em;
+}
+.uiu-mbr h3 .call{
+  margin-left:10px;
+  font-size:11.5px;letter-spacing:.06em;
+  color:var(--u-ink-3);
+}
+.uiu-mbr p{margin:0 0 .85em;font-size:14px;line-height:2;color:var(--u-ink-2);}
+.uiu-mbr p:last-child{margin-bottom:0;}
+.uiu-mbr .wpn{
+  display:block;
+  margin:14px 0 8px;
+  font-size:11px;letter-spacing:.2em;color:var(--u-ink-3);
+}
+.uiu-mbr .wpn b{
+  color:var(--u-ink);font-weight:700;letter-spacing:.06em;
+}
+.uiu-mbr .wpn .nm{
+  margin-left:10px;
+  font-size:13px;letter-spacing:.02em;color:var(--u-brass);
+}
+
+/* ================= 页脚 ================= */
+.uiu-foot{
+  margin-top:44px;padding-top:16px;
+  border-top:1px solid var(--u-ink);
+}
+.uiu-foot .tags{
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.uiu-foot .tags span{
+  padding:1px 7px;
+  border:1px solid var(--u-line);
+  font-size:11px;letter-spacing:.08em;
+  color:var(--u-ink-3);
+}
+.uiu-foot .by{
+  margin-top:12px;
+  font-size:11.5px;letter-spacing:.1em;color:var(--u-ink-3);
+}
+
+/* 页面外的两条 */
+.uiu-bar{
+  max-width:980px;margin:0 auto;
+  padding:12px 32px;
+  display:flex;justify-content:space-between;gap:16px;
+  font-size:9.5px;letter-spacing:.2em;color:#8d867a;
+}
+.uiu-back{
+  max-width:980px;margin:0 auto 40px;
+  padding:0 32px;
+}
+.uiu-back a{
+  font-size:11.5px;letter-spacing:.1em;
+  color:var(--u-brass);text-decoration:none;
+  border-bottom:1px dotted var(--u-brass);
+  padding-bottom:2px;
+}
+.uiu-back a:hover{border-bottom-style:solid;}
+
+/* ================= 窄屏 ================= */
+@media (max-width:720px){
+  .uiu-page .in{padding:0 18px;}
+  .uiu-doc{padding-right:0;}
+  .uiu-doc .mark{right:-90px;top:-70px;width:340px;opacity:.07;}
+  .uiu-sheet{padding:28px 0 34px;}
+  .uiu-doc h1{font-size:21px;}
+  .uiu-motto .it b{font-size:13px;letter-spacing:.3em;}
+  .uiu-meta th{width:84px;padding:8px 9px;font-size:11.5px;}
+  .uiu-meta td{padding:8px 9px;font-size:12px;}
+  .uiu-bar{padding:10px 18px;}
+  .uiu-back{padding:0 18px;}
+}

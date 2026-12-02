@@ -1,0 +1,389 @@
+/* ============================================================
+   蛇之手 / 被放逐者之图书馆 版式 —— shl.css
+   ------------------------------------------------------------
+   视觉设定：夜里的一座书库
+     · 底色是吸光的墨绿黑，只有一盏灯（顶部径向渐变）
+     · 正文用衬线，像在读一本真的书，不是屏幕
+     · 灯火金 #d9a94e 做分隔线与首字；蛇青 #5aa07c 做次级点缀
+     · 结构上有三样别处没有的东西：
+         书架横带 .shl-shelf     一排书脊
+         旁注 .shl-margin        正文右边的手写批注
+         借阅卡 .shl-card        页脚的借还记录
+   只为蛇之手页面加载，不引 style.css。
+   ============================================================ */
+
+:root{
+  --s-ink:#0b1210;
+  --s-ink-2:#111a16;
+  --s-paper:#e8dfc8;
+  --s-paper-2:#bdb298;
+  --s-gold:#d9a94e;
+  --s-gold-2:#8d6a2c;
+  --s-serp:#5aa07c;
+  --s-line:rgba(217,169,78,.22);
+  --s-line-2:rgba(217,169,78,.12);
+}
+
+*{box-sizing:border-box;}
+html{-webkit-text-size-adjust:100%;}
+
+body.shl{
+  margin:0;
+  background:var(--s-ink);
+  color:var(--s-paper);
+  font-family:Georgia,"Songti SC","Source Han Serif SC","Noto Serif CJK SC","宋体",serif;
+  font-size:15px;
+  line-height:2.1;
+  background-image:
+    radial-gradient(1100px 620px at 50% -8%, rgba(217,169,78,.11), transparent 68%),
+    radial-gradient(700px 500px at 105% 108%, rgba(90,160,124,.07), transparent 70%);
+  background-attachment:fixed;
+}
+
+.shl-page{max-width:900px;margin:0 auto;padding:0 26px 60px;}
+.shl-page .in{max-width:none;}
+
+/* ================= 顶栏 ================= */
+.shl-top{
+  padding:54px 0 26px;
+  text-align:center;
+}
+.shl-top .orn{
+  font-size:26px;color:var(--s-gold);
+  line-height:1;
+  text-shadow:0 0 20px rgba(217,169,78,.35);
+}
+.shl-top .org{
+  margin-top:14px;
+  font-size:23px;letter-spacing:.42em;text-indent:.42em;
+  color:var(--s-paper);
+}
+.shl-top .en{
+  margin-top:8px;
+  font-size:10px;letter-spacing:.34em;
+  color:var(--s-gold-2);
+}
+.shl-top .lib{
+  margin-top:16px;
+  display:inline-block;
+  padding-top:14px;
+  border-top:1px solid var(--s-line);
+  font-size:12px;letter-spacing:.2em;
+  color:var(--s-paper-2);
+}
+.shl-top .lib i{
+  display:block;margin-top:5px;
+  font-size:9.5px;letter-spacing:.26em;font-style:normal;
+  color:var(--s-gold-2);
+}
+
+/* ================= 书架横带 ================= */
+.shl-shelf{
+  height:22px;
+  border-top:1px solid var(--s-line);
+  border-bottom:1px solid var(--s-line);
+  background:
+    repeating-linear-gradient(90deg,
+      rgba(217,169,78,.20) 0 2px, transparent 2px 11px,
+      rgba(90,160,124,.16) 11px 13px, transparent 13px 24px,
+      rgba(232,223,200,.10) 24px 25px, transparent 25px 38px);
+  opacity:.7;
+}
+
+/* ================= 抬头 ================= */
+.shl-doc{
+  position:relative;
+  margin-top:40px;
+}
+.shl-doc .callno{
+  float:right;
+  margin:0 0 12px 20px;
+  padding:7px 12px;
+  border:1px solid var(--s-line);
+  font-size:10.5px;letter-spacing:.1em;
+  color:var(--s-paper-2);
+  text-align:right;
+  line-height:1.9;
+}
+.shl-doc .callno b{
+  display:block;
+  font-size:12px;letter-spacing:.14em;
+  color:var(--s-gold);
+  font-weight:400;
+}
+.shl-doc h1{
+  margin:0;
+  font-size:27px;line-height:1.5;
+  letter-spacing:.05em;
+  color:var(--s-paper);
+  font-weight:400;
+}
+.shl-doc .sub{
+  margin-top:10px;
+  font-size:11px;letter-spacing:.18em;
+  color:var(--s-gold-2);
+  text-transform:uppercase;
+}
+.shl-doc .meta{
+  clear:both;
+  margin-top:22px;
+  padding:10px 0;
+  border-top:1px solid var(--s-line);
+  border-bottom:1px solid var(--s-line);
+  font-size:11.5px;letter-spacing:.08em;
+  color:var(--s-paper-2);
+  display:flex;flex-wrap:wrap;gap:6px 26px;
+}
+.shl-doc .meta span b{
+  color:var(--s-paper);font-weight:400;
+}
+
+/* ================= 正文 + 旁注 ================= */
+.shl-body{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) 214px;
+  gap:38px;
+  margin-top:34px;
+}
+.shl-prose p{
+  margin:0 0 1.15em;
+  font-size:15px;
+  line-height:2.3;
+  color:var(--s-paper);
+}
+.shl-prose p:last-child{margin-bottom:0;}
+/* 首字下沉 */
+.shl-prose .drop::first-letter{
+  float:left;
+  font-size:56px;
+  line-height:.84;
+  padding:8px 12px 0 0;
+  color:var(--s-gold);
+  font-weight:700;
+  text-shadow:0 0 24px rgba(217,169,78,.3);
+}
+
+/* 旁注 */
+.shl-margin{
+  border-left:1px solid var(--s-line);
+  padding-left:18px;
+  font-size:12.5px;
+  line-height:1.95;
+  font-style:italic;
+  color:rgba(232,223,200,.58);
+}
+.shl-margin p{margin:0 0 1.4em;}
+.shl-margin p:last-child{margin-bottom:0;}
+.shl-margin p::before{
+  content:"※ ";
+  font-style:normal;
+  color:var(--s-gold-2);
+}
+.shl-margin .sign{
+  display:block;
+  margin-top:6px;
+  text-align:right;
+  font-style:normal;
+  font-size:11px;
+  letter-spacing:.14em;
+  color:var(--s-gold-2);
+}
+
+/* ================= 引文 ================= */
+.shl-quote{
+  margin:38px 0 0;
+  padding:4px 0 4px 24px;
+  border-left:2px solid var(--s-gold-2);
+  font-style:italic;
+  font-size:15.5px;
+  line-height:2.05;
+  color:rgba(232,223,200,.86);
+}
+.shl-quote cite{
+  display:block;
+  margin-top:10px;
+  font-style:normal;
+  font-size:11.5px;
+  letter-spacing:.12em;
+  color:var(--s-gold-2);
+}
+
+/* ================= 借阅卡 ================= */
+.shl-card{
+  margin-top:44px;
+  border:1px solid var(--s-line);
+  background:rgba(232,223,200,.022);
+  padding:16px 20px 14px;
+}
+.shl-card .hd{
+  font-size:10px;letter-spacing:.28em;
+  color:var(--s-gold-2);
+  padding-bottom:9px;
+  border-bottom:1px solid var(--s-line-2);
+}
+.shl-card .row{
+  display:flex;gap:16px;
+  padding:6px 0;
+  border-bottom:1px dotted var(--s-line-2);
+  font-size:12px;letter-spacing:.06em;
+  color:var(--s-paper-2);
+}
+.shl-card .row:last-child{border-bottom:0;}
+.shl-card .row .d{
+  flex:none;width:96px;color:var(--s-gold-2);
+}
+.shl-card .row .v{color:var(--s-paper);}
+
+/* ================= 页脚 ================= */
+.shl-foot{
+  margin-top:46px;
+  padding-top:18px;
+  border-top:1px solid var(--s-line);
+}
+.shl-foot .tags{
+  display:flex;flex-wrap:wrap;gap:8px;
+}
+.shl-foot .tags span{
+  padding:1px 8px;
+  border:1px solid var(--s-line-2);
+  font-size:11px;letter-spacing:.08em;
+  color:var(--s-paper-2);
+}
+.shl-foot .by{
+  margin-top:14px;
+  font-size:11.5px;letter-spacing:.1em;
+  color:var(--s-paper-2);
+}
+.shl-foot .by a{color:var(--s-gold);text-decoration:none;border-bottom:1px dotted var(--s-gold-2);}
+
+/* 页面外 */
+.shl-back{
+  max-width:900px;margin:34px auto 0;padding:0 26px;
+}
+.shl-back a{
+  font-size:11.5px;letter-spacing:.1em;
+  color:var(--s-gold-2);text-decoration:none;
+  border-bottom:1px dotted var(--s-gold-2);
+  padding-bottom:2px;
+}
+.shl-back a:hover{color:var(--s-gold);border-bottom-style:solid;}
+
+/* ================= 窄屏 ================= */
+@media (max-width:760px){
+  .shl-top{padding:38px 0 20px;}
+  .shl-top .org{font-size:19px;letter-spacing:.3em;text-indent:.3em;}
+  .shl-doc h1{font-size:22px;}
+  .shl-doc .callno{float:none;margin:0 0 16px;text-align:left;display:inline-block;}
+  .shl-body{grid-template-columns:1fr;gap:0;}
+  .shl-margin{
+    margin-top:26px;
+    padding:14px 0 0;
+    border-left:0;
+    border-top:1px solid var(--s-line);
+  }
+  .shl-prose .drop::first-letter{font-size:44px;}
+  .shl-card .row .d{width:76px;}
+}
+
+/* ================= 徽记 ================= */
+/* 原图是黑线稿透明底，深色纸上反相 + sepia + 提饱和，染成灯火金 */
+.shl-top .mark{
+  display:block;
+  width:104px;height:auto;
+  margin:0 auto;
+  filter:invert(1) sepia(.85) saturate(2.6) hue-rotate(-10deg) brightness(.96);
+  opacity:.9;
+}
+
+/* ================= ruby 注音 ================= */
+/* 图书馆的写法：正文用同胞的称呼，注音标出狱卒那边的词 */
+ruby{
+  ruby-position:over;
+  ruby-align:center;
+}
+ruby rt{
+  font-size:11px;
+  line-height:1.15;
+  letter-spacing:.02em;
+  font-style:normal;
+  font-weight:400;
+  color:#cbab6d;
+}
+
+/* ================= 情报：特性 / 对策 / 装备 ================= */
+.shl-info{
+  margin-top:24px;
+  border-top:1px solid var(--s-line);
+}
+.shl-info .r{
+  display:flex;gap:22px;
+  padding:13px 0;
+  border-bottom:1px solid var(--s-line-2);
+}
+.shl-info .r:last-child{border-bottom:0;}
+.shl-info .k{
+  flex:none;width:52px;
+  padding-top:4px;
+  font-size:12px;letter-spacing:.2em;
+  color:var(--s-gold-2);
+}
+.shl-info .v{
+  min-width:0;
+  font-size:14.5px;line-height:2.35;
+  color:var(--s-paper);
+}
+
+/* ================= 成员 ================= */
+.shl-mem{
+  margin-top:34px;
+  padding-top:26px;
+  border-top:1px solid var(--s-line-2);
+}
+.shl-mem h3{
+  margin:0 0 20px;
+  font-size:17px;font-weight:400;letter-spacing:.05em;
+  color:var(--s-paper);
+}
+.shl-mem h3 .alias{
+  margin-left:10px;
+  color:var(--s-gold);
+  letter-spacing:.08em;
+}
+.shl-mem h3 a{
+  color:inherit;text-decoration:none;
+  border-bottom:1px dotted var(--s-gold-2);
+}
+.shl-mem h3 a:hover{color:var(--s-gold);}
+.shl-mem p{
+  margin:0 0 1em;
+  font-size:14.5px;line-height:2.35;
+  color:var(--s-paper);
+}
+.shl-mem p:last-child{margin-bottom:0;}
+/* 装备引文 */
+.shl-mem .q{
+  margin:15px 0 0;
+  padding:2px 0 2px 20px;
+  border-left:2px solid var(--s-gold-2);
+  font-style:italic;
+  font-size:14px;line-height:1.95;
+  color:rgba(232,223,200,.8);
+}
+
+/* ================= 行内旁注 ================= */
+.shl-note{
+  margin:15px 0 0;
+  font-size:12.5px;line-height:1.9;
+  font-style:italic;
+  color:rgba(232,223,200,.56);
+}
+.shl-note::before{
+  content:"※ ";
+  font-style:normal;
+  color:var(--s-gold-2);
+}
+.shl-note.re{
+  margin-top:8px;
+  padding-left:26px;
+  color:rgba(232,223,200,.42);
+}
