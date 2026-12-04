@@ -287,12 +287,14 @@ p{margin:0 0 1em;color:var(--body);}
    vote   投票表：一格一个方块
    speech O5-1 的结语：左边一条琥珀竖线，最后三行放大
    ============================================================ */
-ruby{ruby-align:center;}
+ruby{ruby-align:center;white-space:nowrap;}
 ruby rt{
-  font-family:var(--sans);font-size:.6em;line-height:1.2;
+  font-family:var(--sans);font-size:.62em;line-height:1.25;
   letter-spacing:.04em;color:var(--amber);
   margin-bottom:2px;
 }
+/* 带注音的段落行距放宽，否则注音会顶到上一行 */
+.sec p:has(ruby){line-height:2.1;}
 a ruby rt{color:var(--amber);border:0;}
 
 /* ---------- 权限校验序列 ---------- */
@@ -377,3 +379,121 @@ a ruby rt{color:var(--amber);border:0;}
   margin-top:12px;text-align:right;
   font-family:var(--mono);font-size:12px;letter-spacing:.16em;color:var(--dim);
 }
+
+/* ---------------- 「下一篇」跳转块 ---------------- */
+.next{
+  display:block;margin:46px 0 0;padding:20px 24px 21px;
+  border:1px solid var(--steel);
+  background:linear-gradient(180deg, rgba(255,158,27,.05), transparent 80%);
+  text-decoration:none;color:var(--ink);position:relative;
+  transition:.16s;
+}
+.next:hover{
+  border-color:rgba(255,158,27,.5);
+  background:linear-gradient(180deg, rgba(255,158,27,.11), transparent 80%);
+}
+.next .k{
+  display:block;
+  font-family:var(--mono);font-size:10px;letter-spacing:.32em;color:var(--dim);
+}
+.next .t{
+  display:flex;align-items:baseline;gap:12px;margin-top:10px;
+  font-size:19px;letter-spacing:.05em;
+}
+.next .t small{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--dim);
+}
+.next .a{margin-left:auto;color:var(--amber);transition:.16s;}
+.next:hover .a{transform:translateX(4px);}
+
+/* 总结里的宣言：外框已经是总结框了，就别再叠一层底色 */
+.summary .speech{
+  margin:16px 0 0;padding:2px 0 2px 18px;
+  background:none;
+}
+
+/* ============================================================
+   终端登录框（大排异行动的权限校验）
+   ------------------------------------------------------------
+   不是普通的段落列表，而是一台机器的屏幕：
+     三颗指示灯 + 标题栏 + 屏内逐行落下，行与行之间留足空白
+   ============================================================ */
+.term{
+  margin:28px 0 0;
+  border:1px solid var(--steel);
+  background:#080b0f;
+  box-shadow:
+    inset 0 0 90px rgba(255,158,27,.035),
+    inset 0 1px 0 rgba(255,255,255,.03);
+  position:relative;
+}
+/* 屏内极淡的扫描线 */
+.term::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,.018) 0 1px, transparent 1px 3px);
+}
+.term-bar{
+  display:flex;align-items:center;gap:7px;
+  padding:9px 14px;
+  border-bottom:1px solid var(--steel);
+  background:linear-gradient(180deg,#1b222b,#11161c);
+  font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--dim);
+}
+.term-bar .d{width:8px;height:8px;border-radius:50%;background:#2b333d;flex:none;}
+.term-bar .d.r{background:rgba(214,67,43,.75);}
+.term-bar .d.y{background:rgba(255,158,27,.6);}
+.term-bar .d.g{background:rgba(110,170,120,.45);}
+.term-bar .t{margin-left:12px;}
+
+.term-b{
+  padding:30px 32px 34px;
+  font-family:var(--mono);
+  font-size:13.5px;line-height:1.75;
+}
+.term-b > *{margin:0;}
+/* 行距：每一行之间都空出一整行，像慢速回显 */
+.term-b > * + *{margin-top:26px;}
+.term-b .gap{height:24px;}
+.term-b .warn{color:#ff6f5e;}
+.term-b .prompt{color:var(--body);}
+.term-b .mask{
+  color:var(--ink);letter-spacing:.2em;
+}
+.term-b .mask .cur{
+  display:inline-block;width:.62em;height:1.05em;
+  background:var(--amber);vertical-align:-.18em;margin-left:2px;
+  animation:blink 1.05s steps(1) infinite;
+}
+@keyframes blink{50%{opacity:0;}}
+.term-b .dots{color:#49525d;}
+.term-b .ok{color:var(--amber);}
+.term-b .hello{
+  color:var(--ink);font-size:15px;letter-spacing:.06em;
+  text-shadow:0 0 18px rgba(255,158,27,.28);
+}
+
+/* 备忘录里的无序清单 */
+.memo-b ul{margin:14px 0 0;padding:0;list-style:none;}
+.memo-b ul li{
+  position:relative;padding:5px 0 5px 20px;
+  color:var(--body);line-height:1.85;
+}
+.memo-b ul li::before{
+  content:"—";position:absolute;left:0;top:5px;color:var(--amber);
+}
+
+/* 结语里的那句 */
+.epilogue{
+  margin:30px 0 0;padding:16px 20px;
+  border-left:2px solid var(--amber);
+  background:linear-gradient(90deg, rgba(255,158,27,.05), transparent 70%);
+  font-family:var(--mono);font-size:14px;line-height:1.9;
+  color:var(--ink);
+}
+.epilogue .k{
+  display:block;margin-bottom:10px;
+  font-size:10px;letter-spacing:.3em;color:var(--dim);
+}
+
+/* 备忘录里带注音的段落：行距放宽，别让注音顶到上一行 */
+.memo-b p:has(ruby){line-height:2.15;}
