@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-crt="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCP FOUNDATION · 原创机动特遣队</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/img/logo.png">
+<script>try{if(localStorage.getItem('crt')==='off')document.documentElement.dataset.crt='off';}catch(e){}</script>
+<!--
+  页面：原创机动特遣队
+  公共样式在 assets/css/style.css，交互在 assets/js/site.js。
+  注意：左导航在 5 个页面里各有一份（为了不依赖 JS 也能用），
+        加页面 / 改导航时，5 个 html 都要改一遍。
+-->
+</head>
+<body>
+
+<!-- CRT 效果层 -->
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="sweep" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <!-- SCP 基金会徽标（assets/img/logo.png，由源图染色生成） -->
+    <img class="brand-logo" src="assets/img/logo.png" alt="SCP 基金会徽标" height="30" width="32">
+    <div>
+      <div class="b-name">SCP FOUNDATION</div>
+      <div class="b-sub">SECURE · CONTAIN · PROTECT</div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <span class="chip hide-sm">终端 <b>NET-07</b></span>
+  <span class="chip">本地时间 <b id="clock">--:--:--</b></span>
+  <button class="btn" id="crtBtn" title="开/关显像管效果">CRT 开</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <nav class="nav-group nav-tree">
+      <a class="nav-item nav-root" href="foundation.html"><span class="lb">主页</span></a>
+      <div class="nav-item disabled"><span class="br">├──</span><span class="lb">作战记录「FOR THE LOOM」</span><span class="todo">TODO</span></div>
+      <a class="nav-item" href="mtf.html"><span class="br">├──</span><span class="lb">原创机动特遣队</span></a>
+      <a class="nav-item" href="archive.html"><span class="br">├──</span><span class="lb">异常项目列表</span></a>
+      <a class="nav-item active" href="personnel.html"><span class="br">├──</span><span class="lb">相关人员档案</span></a>
+      <a class="nav-item" href="a11.html"><span class="br">├──</span><span class="lb">安保设施</span></a>
+      <a class="nav-item" href="tech.html"><span class="br">└──</span><span class="lb">技术与协议</span></a>
+    </nav>
+
+    <nav class="nav-group">
+      <h4>关于本页</h4>
+      <div class="panel"><div class="panel-b" style="font-size:11.5px;color:var(--fg-dim);line-height:1.7;">
+        这是<b style="color:var(--fg);">版式演示</b>，正文均为占位文本。<br>
+        树中<b>变暗</b>的页面还没做（标 TODO），其余可直接点开。
+      </div></div>
+    </nav>
+  </aside>
+
+  <main>
+    <section class="page active" data-page="poi-ci-001">
+      <div class="crumbs">
+        <a class="back" href="personnel.html">← 返回相关人员档案</a>
+        <span style="margin:0 8px;"></span>主页：foundation / 相关人员档案 / POI-CI-001
+      </div>
+
+      <div class="dossier-h">
+        <div class="top">
+          <span class="scp-id">POI-CI-001</span>
+          <span class="tag info">POI</span>
+          <span class="name">（“工程师”）</span>
+        </div>
+        <div class="fields">
+          <div class="f"><span class="k">POI编号</span><span class="v">POI-CI-001</span></div>
+          <div class="f"><span class="k">代号</span><span class="v">工程师</span></div>
+          <div class="f"><span class="k">监控状态</span><span class="v">非必需</span></div>
+          <div class="f"><span class="k">位置</span><span class="v">未知</span></div>
+          <div class="f"><span class="k">当前状态</span><span class="v">未知</span></div>
+          <div class="f"><span class="k">直属对接人</span><span class="v">无</span></div>
+        </div>
+      </div>
+
+      <div class="access">
+        <div>本文档需要5级权限查看。</div>
+        <div class="dots">…</div>
+        <div class="ok">综合权限校验通过。晚上好，O5-7。</div>
+      </div>
+
+      <!-- ================= 特殊管制措施 ================= -->
+      <h3 class="sec-title"><span>特殊管制措施</span><span class="tail">CONTROL</span></h3>
+      <div class="prose">
+        <p>POI-CI-001当前不在基金会管控中，不适用。</p>
+      </div>
+
+      <!-- ================= 描述 ================= -->
+      <h3 class="sec-title"><span>描述</span><span class="tail">DESCRIPTION</span></h3>
+      <div class="prose">
+        <p>POI-CI-001确信是现任混沌分裂者领导人和创始人，并且是前O5-7。</p>
+        <p>对象原名为E████ O███，于1981年进入SCP基金会工作。在上任O5议员前曾任Site-13技工，低级收容工程师，高级收容工程师，Site-17收容主管，Site-13副设施主管，Site-58设施主管等。在收容措施设计，异常材料学等领域表现高度突出。其获得了十余项奖项，主要是各年的收容之星奖。</p>
+        <p>对象曾负责了███个异常的收容工作，尤其以<a href="scp181.html">SCP-181</a>，SCP-076，SCP-682，SCP-939和SCP-106收容程序改良版出名。对象发明了各种后来广为使用的异常器械和异常材料，这其中包含<a href="q1280.html">Q1280共相合金</a>和<a href="scp000.html">SCP-000</a>的早期草案和部分原理。对象还主导了异常接触-收容流程的优化，极大地减少了伤亡，成本和异常突破收容的概率。</p>
+        <p>POI-CI-001上任O5-7后主要承担了收容和材料学方面的责任。对象主动使用了逆模因屏障使自身面部不可见，并且使用了SCP-006。O5-7的观点大多数时候都和其他O5议员的观点相悖，因此其经常投出唯一的反对票。<a href="scp2490.html">一切对O5-7的刺杀都宣告失败，部分失败的刺杀还导致Site-19的重收容第二区封锁以及O5-10的死亡。</a></p>
+        <p>POI-CI-001与O5-4于1998年最终和其他O5议员<a href="excision.html">爆发了巨大的矛盾</a>，直接发生了交火，MTF-Alpha-1（“红右手”）的第一小队平息了态势。</p>
+        <p>同年，对象与O5-4假借视察名义到Site-02发动叛乱，叛乱势力主要是由潜藏在Site-02底层货运隧道的MTF-Alpha-1（“红右手”）的第一，二，四号小队构成，迅速击溃了安保部门，绝大部分站点人员和D级人员被俘虏，途中O5-4被安保部门击毙，混沌分裂者在占领Site-02后成立。大部分被俘虏的基金会人员被混沌分裂者主动交给SCP基金会，小部分被处决；大部分D级人员被处决，小部分被押送至各超自然居民社区。</p>
+        <p>对象目前仍然是混沌分裂者的领袖，但混沌分裂者的具体权力结构不明。</p>
+        <p>混沌分裂者吸收了大量各种资质极度不均的武装人员，但质量低下的武装人员一般不受真正的混沌分裂者机构管理，而且不被允许佩戴任何混沌分裂者标志或声称自己是混沌分裂者成员。</p>
+        <p>混沌分裂者的主力部队大多是当初叛逃的MTF-Alpha-1成员及由其训练的人员组成，也有叛逃的其他组织武装人员。</p>
+        <p>混沌分裂者的特别行动队大多由异常个体组成。混沌分裂者对有智慧的异常保持友善态度，对无智慧的异常持利用态度，并经常与蛇之手展开一定程度上的合作。</p>
+      </div>
+
+      <div class="threat">
+        <b>第一级威胁人员</b>　POI-CI-001当前是第一级威胁人员，所有武装人员在接触时应当立即杀死对方。
+      </div>
+
+      <!-- ================= 附录 ================= -->
+      <h3 class="sec-title"><span>附录POICI001-1：对象前同事撰写的文章</span><span class="tail">MEMOIR</span></h3>
+
+      <div class="memoir">
+        <p class="lead">此时对象任收容工程师。</p>
+        <p>E████ O███是个怪人。</p>
+        <p>他进入基金会的时候，应聘原因写的是“理想”。这个理由并不罕见，那些才华横溢而又懒得想理由的人们就很喜欢这个词。</p>
+        <p>他经常呆在工位上想他的收容措施，有时也去实验。不过，他更喜欢和那些有智慧的异常、D级人员说话，经常提交申请，通过的倒是很少。</p>
+        <p>在同事举办的派对和活动上他经常出现，不过不是正经参与，而是像个跟踪狂一样在角落里坐着写着什么，时不时还抬起头吃两口松饼。如果有人找他说话，他只会随便敷衍两句，让人感觉他就是在故意想快点结束对话。有趣的是，要是你向他请教些什么，他会特别热情的教你，他也经常关心那些身体不好的同事，算是个善良的人。</p>
+        <p>他有一股很大的美国口音，有人说他是一个中产家庭出身，中途遭遇了变故，整个家差点垮掉，在贫民窟呆了一年上下，好在后来经济状况又逐渐好起来了，也就来了基金会。</p>
+        <p>他大可以被称为是一个工作狂，昼夜不分地研究那些SCP，要么就举着他的本子去D级牢房或者SCP收容室转一圈。有一次<a href="https://scp-wiki-cn.wikidot.com/scp-7528">SCP-7528</a>跑出来了，整个设施就他开着电脑工作，7528自然就跑到了他的屏幕里，我们的工作狂差点就死掉了，还好清洁工路过，顺手就用扫把砸碎了他的电脑屏幕，他也因此获救。</p>
+        <p>总体上我们还是很喜欢他的——他把工作做完了我们就不用做了嘛，也经常帮我们。</p>
+        <p>有一天我们设施分到了一个新来的SCP，<a href="scp181.html">SCP-181</a>。</p>
+        <p>E██听说了以后就去申请看了181，一个从D级里发现的SCP。是个年轻人，英语明显是后来学的，很幸运，但是会被动地把厄运转移给别人。他的父亲很早就因为这点去世了，后来他去买彩票中奖给母亲治好了病，搬进了城里，本以为生活要好起来了，却阴差阳错的差点被高空抛物砸死——那个东西最后打中了一个著名的政客，他就莫名其妙地入狱了。</p>
+        <p>我们最奇怪的是他是一个在生死线上挣扎的人，却有一个很……不符合他身份的姓：Kronos。不过这不是什么重要的事。我们把例行流程走完就离开了收容室，E██则留了很久，也不知道他在和181聊什么，也不怕死。</p>
+        <p>他回来以后一副若有所思的样子。</p>
+        <p>他消失了几天，把他囤积的报告论文一口气全都交上去，没过多久他就升职了，之后我们就没看见过他了。</p>
+        <p>听别的设施的人说，E██一路飞速往上爬，已经是哪个设施的副设施主管，设施收容主管了，还研发了一种可以撑起城市的合金。</p>
+        <p>……后来的事想必你们也知道了，我就不提了。</p>
+      </div>
+
+      <div class="doc-foot">
+        <div class="doc-tags">
+          <span class="dtag" data-tag="非完全原创">[非完全原创]</span>
+          <span class="dtag" data-tag="角色">[角色]</span>
+          <span class="dtag" data-tag="混沌分裂者">[混沌分裂者]</span>
+          <span class="dtag" data-tag="故事线II:幻灭光阴">[故事线II:幻灭光阴]</span>
+          <span class="dtag" data-tag="主角">[主角]</span>
+          <span class="dtag" data-tag="大排异">[大排异]</span>
+        </div>
+        <div class="doc-credit">
+          <p>本文作者：HOSHINOAME</p>
+          <p>原型：混沌分裂者主流设定</p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<footer class="statusbar">
+  <span class="sb"><span class="led"></span>连接稳定</span>
+  <span class="sb">节点 FOUND-07</span>
+  <span class="sb">加密 AES-256</span>
+  <span class="sb" id="sbPage">当前视图：POI-CI-001</span>
+  <span class="spacer"></span>
+  <span class="sb">［版式演示 占位内容］</span>
+  <span class="cursor"></span>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

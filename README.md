@@ -1,3 +1,39 @@
+## 21. 标签怎么维护
+
+标签不再一篇一篇改，走**对照表 + 一个脚本**：
+
+```
+tools/标签对照表.txt    ← 你维护这个：旧标签 → 新标签
+tools/apply-tags.py     ← 我维护这个：读表，重写全站标签块
+tools/tags-list.md      ← 自动生成的总表，每次跑完更新
+```
+
+**改标签的流程**
+
+```bash
+python tools/apply-tags.py --dry   # 先看前后对照，不落盘
+python tools/apply-tags.py         # 确认后真改
+```
+
+**对照表写法**（文件开头也写着）
+
+| 写法 | 含义 |
+|---|---|
+| `旧-心` | 改名 |
+| `旧1,旧2-新` | 多个旧标签并成一个 |
+| `旧- -` | 删除 |
+| `旧-新1,新2` | 拆成两个 |
+| `--段落名` | 这一段决定标签的显示顺序 |
+
+**脚本会自动做的两件事**
+
+1. **补等级**：SCP 页从 `项目等级` / `收容等级` / `次要等级` 字段读出来，转小写加进标签（`safe` / `euclid` / `keter` / `thaumiel` / `apollyon`）。模板页不补。
+2. **保留各版式自己的标签块结构**：`doc-tags` / `docfoot` / `tags` 三种容器的类名、`data-tag` 属性都原样留着，只是重排内部。
+
+> 新页面第一次定标签时，除了写对照表，也可以在 `apply-tags.py` 顶部的 `EXTRA`
+> 表里直接指定（例如某个页面独有、别处不会出现的标签）。
+> **新出现的标签名一律先登记进对照表**，否则它会被排到最后。
+
 1)简介
 本世界观基于SCP基金会进行二次创作，对于有借鉴的部分已经标出了原作（或其WIKI页面）。
 这并非是一个典型的SCP风格设定。
@@ -40,6 +76,7 @@ D:\DSH-WORK-CA\
 ├── a11.html            ← **Area-11 受保护性监察特外区域**（设施档案）
 ├── strike-9021.html    ← GOC 攻击小组 9021「夜盲症」（三名成员 + 装备清单）
 ├── uiu-4rrat.html      ← 特异事故处 第四先遣评估特工组 4RRAT（专属版式，样式在 uiu.css）
+├── ci-engineer.html    ← POI-CI-001「工程师」（混沌分裂者创始人，含前同事的回忆文章）
 ├── sh-cir.html         ← 蛇之手 武装小组“环流”（图书馆版式，样式在 shl.css）
 ├── vh.html             ← POI-9926-1「记述人」（记录序列 + 逐级弱化的排比）
 ├── mtf-arctic.html     ← Arctic（指挥官）角色页
@@ -54,7 +91,7 @@ D:\DSH-WORK-CA\
 ├── tech-treaty.html    ← 条约协定【版式模板】
 ├── tr-001.html         ← 《协奏曲协议》（首个真条约文档）
 ├── scp000.html         ← SCP-000「织机」（**工业版式**：钢灰 + 蓝图网格 + 警示带）
-├── excise.html         ← 大排异行动（**O5 版式**：冷黑 + 红，含终端登录与投票表）
+├── excision.html         ← 大排异行动（**O5 版式**：冷黑 + 红，含终端登录与投票表）
 ├── pend.html           ← 处置协议：终末（同 SCP-000 的工业版式）
 ├── amber.html          ← MK. IX 琥珀套装（GOC 版式，放在技术与协议里）
 
@@ -753,6 +790,7 @@ Area-11「受保护性监察特外区域」——高加索山里的观察哨扩�
 | `53-tech.png` | 技术与协议（索引，卡片栅格） |
 | `54-tech-doc.png` | 技术文档模板 |
 | `55-tech-treaty.png` | 条约协定模板 |
+| `76-ci-engineer.png` | POI-CI-001「工程师」 |
 | `75-sh-cir.png` | 蛇之手 武装小组“环流”（图书馆版式：深夜书库） |
 | `74-uiu-4rrat.png` | 特异事故处 4RRAT（UIU 专属版式：档案纸 + 黄铜） |
 | `73-strike9021.png` | GOC 攻击小组 9021「夜盲症」 |
@@ -1726,18 +1764,18 @@ SCP FOUNDATION / 织机计划 / PROJECT THE LOOM
 
 ### 附录000-2 / 000-3 是独立一页
 
-`excise.html` 装着「大排异行动」的两份材料：权限校验序列 + 监督者办公室备忘录 + O5-1 的结语 + 投票表。
+`excision.html` 装着「大排异行动」的两份材料：权限校验序列 + 监督者办公室备忘录 + O5-1 的结语 + 投票表。
 入口在 `scp000.html` 的「总结」下面：
 
 ```html
-<a class="next" href="excise.html">
+<a class="next" href="excision.html">
   <span class="k">NEXT DOCUMENT</span>
   <span class="t">附录000-2 / 000-3：大排异行动 <small>与投票记录</small><span class="a">→</span></span>
 </a>
 ```
 
 `.next` 是 `loom.css` 里的组件（琥珀描边 + 悬停箭头右移），两块可以互指：
-`excise.html` 底部同一套结构反过来叫 `PREVIOUS DOCUMENT`。
+`excision.html` 底部同一套结构反过来叫 `PREVIOUS DOCUMENT`。
 
 > **权限校验做成了终端**（`.term`）：三颗指示灯 + 标题栏 + 屏内扫描线，
 > 每两行之间空 26px，读起来是一行一行落下来的，不是一段文字。
@@ -1746,7 +1784,7 @@ SCP FOUNDATION / 织机计划 / PROJECT THE LOOM
 
 > **整段 O5-1 结语已经搬进 `scp000.html` 的总结**：`.summary` 里嵌了一个 `.speech`
 > （琥珀左竖线 + 最后三行放大 + 右对齐署名），宣言说完再收「我们的行动成功……」和「一切，为了，织机！」。
-> `excise.html` 现在是：终端登录 → 大排异备忘录（计划概述 + 四部分行动）→ 结语 → 投票表。
+> `excision.html` 现在是：终端登录 → 大排异备忘录（计划概述 + 四部分行动）→ 结语 → 投票表。
 
 ## 20. 技术与协议（`tech.html` + 两篇文章模板）
 

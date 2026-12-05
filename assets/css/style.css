@@ -1718,3 +1718,47 @@ a.pcard:hover .pc-n{color:var(--fg-bright);text-shadow:var(--glow);}
 @media (max-width:720px){
   .hero .hero-mark{width:56%;right:-46px;bottom:-52px;opacity:.08;}
 }
+
+/* ============================================================
+   5.16 POI 档案的补充件（ci-engineer.html）
+   ------------------------------------------------------------
+   .access  5 级权限提示（三行，中间一行是省略号）
+   .threat  威胁等级告示：左红竖条
+   .memoir  前同事撰写的文章：左侧细线，读起来是"别人的口述"
+   ============================================================ */
+.access{
+  margin:18px 0 0;padding:14px 18px;
+  border:1px solid var(--line-soft);
+  background:var(--panel);
+  font-family:var(--mono);
+  font-size:12.5px;line-height:2.2;
+  color:var(--fg-dim);
+}
+.access .dots{color:var(--fg-mute);}
+.access .ok{color:var(--fg-bright);}
+
+.threat{
+  margin:24px 0 0;padding:13px 17px;
+  border:1px solid rgba(255,107,107,.3);
+  border-left:3px solid var(--c-keter);
+  background:rgba(255,107,107,.055);
+  color:#ffb3b3;font-size:13.5px;line-height:1.9;
+}
+.threat b{color:#ff8a8a;letter-spacing:.08em;}
+
+.memoir{
+  margin-top:6px;
+  border-left:2px solid var(--line);
+  padding-left:22px;
+}
+.memoir p{
+  margin:0 0 1em;
+  font-size:13.5px;line-height:2.05;
+  color:var(--fg-dim);
+}
+.memoir p:last-child{margin-bottom:0;}
+.memoir p.lead{color:var(--fg);}
+
+@media (max-width:720px){
+  .memoir{padding-left:14px;}
+}
