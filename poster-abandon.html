@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-crt="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCP FOUNDATION · 背弃一切</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/img/logo.png">
+<script>try{if(localStorage.getItem('crt')==='off')document.documentElement.dataset.crt='off';}catch(e){}</script>
+<!--
+  页面：异常项目列表
+  公共样式在 assets/css/style.css，交互在 assets/js/site.js。
+  注意：左导航在 5 个页面里各有一份（为了不依赖 JS 也能用），
+        加页面 / 改导航时，5 个 html 都要改一遍。
+-->
+<link rel="stylesheet" href="assets/css/player.css">
+<link rel="stylesheet" href="assets/css/lightbox.css">
+</head>
+<body>
+
+<!-- CRT 效果层 -->
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="sweep" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <!-- SCP 基金会徽标（assets/img/logo.png，由源图染色生成） -->
+    <img class="brand-logo" src="assets/img/logo.png" alt="SCP 基金会徽标" height="30" width="32">
+    <div>
+      <div class="b-name">SCP FOUNDATION</div>
+      <div class="b-sub">SECURE · CONTAIN · PROTECT</div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <span class="chip hide-sm">终端 <b>NET-07</b></span>
+  <span class="chip">本地时间 <b id="clock">--:--:--</b></span>
+  <button class="btn" id="crtBtn" title="开/关显像管效果">CRT 开</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <nav class="nav-group nav-tree">
+      <a class="nav-item nav-root" href="foundation.html"><span class="lb">主页</span></a>
+      <div class="nav-item disabled"><span class="br">├──</span><span class="lb">作战记录「FOR THE LOOM」</span><span class="todo">TODO</span></div>
+      <a class="nav-item" href="mtf.html"><span class="br">├──</span><span class="lb">原创机动特遣队</span></a>
+      <a class="nav-item" href="archive.html"><span class="br">├──</span><span class="lb">异常项目列表</span></a>
+      <a class="nav-item" href="personnel.html"><span class="br">├──</span><span class="lb">相关人员档案</span></a>
+      <a class="nav-item" href="a11.html"><span class="br">├──</span><span class="lb">安保设施</span></a>
+      <a class="nav-item" href="tech.html"><span class="br">├──</span><span class="lb">技术与协议</span></a>
+      <a class="nav-item active" href="art.html"><span class="br">├──</span><span class="lb">其他艺术作品</span></a>
+      <a class="nav-item" href="tags.html"><span class="br">└──</span><span class="lb">标签索引</span></a>
+    
+  </nav>
+  </aside>
+
+  <main>
+    <section class="page active" data-page="poster-abandon">
+      <div class="crumbs">
+        <a class="back" href="art.html">← 返回其他艺术作品</a>
+        <span style="margin:0 8px;"></span>主页：foundation / 其他艺术作品 / 背弃一切
+      </div>
+
+      <div class="pg-head">
+        <h1>背弃一切</h1>
+        <div class="sub">ABANDON EVERYTHING　·　OPERATION THE EXCISION</div>
+      </div>
+
+      <div class="poster-pair">
+        <a class="poster-shot" href="assets/img/poster-abandon.jpg" data-lightbox>
+          <img src="assets/img/poster-abandon.jpg"
+               alt="《背弃一切》海报成品：机动特遣队 Delta-5「前线奔跑者」成员侧身站立，夜视仪的红光映在面罩上；右侧是大排异行动徽记与标题，画面覆有刮痕与血迹">
+          <span class="zoom">放 大</span>
+          <span class="shot-cap">成品版</span>
+        </a>
+        <a class="poster-shot" href="assets/img/poster-abandon-clean.webp" data-lightbox>
+          <img src="assets/img/poster-abandon-clean.webp"
+               alt="《背弃一切》海报无痕版：同一构图的干净版本，没有刮痕与血迹">
+          <span class="zoom">放 大</span>
+          <span class="shot-cap">无痕版</span>
+        </a>
+      </div>
+
+      <div class="poster-meta">
+        <div class="mi"><b>主题</b><a href="excision.html">大排异行动</a></div>
+        <div class="mi"><b>出镜</b>MTF-Delta-5（“前线奔跑者”）</div>
+        <div class="mi"><b>作者</b>HOSHINOAME</div>
+        <div class="mi"><b>规格</b>2448 × 1079　/　3083 × 1360</div>
+      </div>
+
+      <div class="doc-foot">
+        <div class="doc-tags">
+          <span class="dtag" data-tag="图片">[图片]</span>
+          <span class="dtag" data-tag="其他艺术作品">[其他艺术作品]</span>
+          <span class="dtag" data-tag="SCP基金会">[SCP基金会]</span>
+          <span class="dtag" data-tag="大排异">[大排异]</span>
+        </div>
+        <div class="doc-credit">
+          <p>作者：HOSHINOAME</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<footer class="statusbar">
+  <span class="sb"><span class="led"></span>连接稳定</span>
+  <span class="sb">节点 FOUND-07</span>
+  <span class="sb">加密 AES-256</span>
+  <span class="sb" id="sbPage">当前视图：背弃一切</span>
+  <span class="spacer"></span>
+  
+  <span class="cursor"></span>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/player.js"></script>
+<script src="assets/js/lightbox.js"></script>
+</body>
+</html>

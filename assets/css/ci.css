@@ -1,0 +1,374 @@
+/* ============================================================
+   混沌分裂者 版式 —— ci.css
+   ------------------------------------------------------------
+   设定：这台终端和基金会是同一批货，只是被用坏了，
+        而且它正在烧。
+
+     · 底色暖黑 #0a0705，画面底部压一层火光（像被下面的火照着）
+     · 主色 橙 #ff7a18 → 黄 #ffc21a，标题直接走渐变
+     · CRT：扫描线 + 暗角 + 明灭 + 游走亮带 + 上升的火星
+     · 装饰：顶边一道烧灼线、左侧刻度轨、纸面暗纹、分隔处的菱形
+   只为混沌分裂者页面加载，不引 style.css。
+   没有字段表 —— 这一族的正文是纯文字。
+   ============================================================ */
+
+:root{
+  /* 隐藏文字：颜色≈底色，选中才看得见 */
+  --ghost:#120d08; --ghost-fg:--ci-pale; --ghost-hl:rgba(255,122,24,.35);
+  --ci-bg:      #0a0705;
+  --ci-ink:     #f4e8d0;
+  --ci-ink-2:   #cdb695;
+  --ci-dim:     #8f7a5e;
+  --ci-ember:   #ff3d00;
+  --ci-orange:  #ff7a18;
+  --ci-yellow:  #ffc21a;
+  --ci-pale:    #ffe6a3;
+  --ci-line:    rgba(255,122,24,.20);
+  --ci-line-2:  rgba(255,122,24,.10);
+  --ci-mono:    "Cascadia Mono",ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
+  --ci-sans:    "Segoe UI",system-ui,-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
+}
+
+/* ============================================================
+   隐藏文字 .ghost —— 语法 +-文字-+
+   ------------------------------------------------------------
+   颜色和底色几乎一样，平铺看不出来；用鼠标拖选，选区一盖上去就显形。
+   刻意不用 transparent：透明的话选中了也还是看不见。
+   ============================================================ */
+.ghost{
+  color:var(--ghost, transparent);
+  background:transparent;
+}
+.ghost::selection{
+  color:var(--ghost-fg, #d6ffe8);
+  background:var(--ghost-hl, rgba(92,255,157,.32));
+}
+
+
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+
+body.ci{
+  background:
+    /* 底部火光 */
+    radial-gradient(120% 62% at 50% 112%, rgba(255,61,0,.16), transparent 62%),
+    radial-gradient(90% 50% at 50% 105%, rgba(255,194,26,.10), transparent 60%),
+    /* 顶部余温 */
+    radial-gradient(110% 60% at 50% -18%, rgba(255,122,24,.07), transparent 62%),
+    var(--ci-bg);
+  color:var(--ci-ink);
+  font-family:var(--ci-sans);
+  font-size:15.5px;
+  line-height:2.05;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+::selection{background:rgba(255,122,24,.42);color:#120a04;}
+
+/* ---------------- CRT ---------------- */
+.ci-crt{
+  position:fixed;inset:0;z-index:60;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.30) 0 1px, transparent 1px 3px),
+    radial-gradient(125% 115% at 50% 48%, transparent 60%, rgba(0,0,0,.45) 100%);
+  mix-blend-mode:multiply;
+}
+.ci-crt::before{
+  content:"";position:absolute;inset:0;
+  background:rgba(255,122,24,.035);
+  animation:ci-flicker 5.5s steps(23) infinite;
+}
+.ci-crt::after{
+  content:"";position:absolute;left:0;right:0;height:130px;
+  background:linear-gradient(180deg, transparent, rgba(255,150,40,.06), transparent);
+  animation:ci-sweep 7s linear infinite;
+}
+@keyframes ci-flicker{
+  0%,96%{opacity:.55;}
+  97%{opacity:.18;}
+  98%{opacity:.78;}
+  99%{opacity:.30;}
+  100%{opacity:.55;}
+}
+@keyframes ci-sweep{
+  0%{top:-150px;}
+  100%{top:100vh;}
+}
+
+/* 上升的火星：一层细点，整层往上飘 */
+.ci-embers{
+  position:fixed;inset:0;z-index:58;pointer-events:none;overflow:hidden;
+}
+.ci-embers::before,
+.ci-embers::after{
+  content:"";position:absolute;left:0;right:0;bottom:-10%;
+  height:130%;
+  background-repeat:no-repeat;
+  animation:ci-rise 16s linear infinite;
+}
+.ci-embers::before{
+  background-image:
+    radial-gradient(3px 3px at 14% 96%, rgba(255,180,60,1), transparent 66%),
+    radial-gradient(2.5px 2.5px at 33% 99%, rgba(255,210,60,1), transparent 66%),
+    radial-gradient(3px 3px at 52% 94%, rgba(255,150,40,1), transparent 66%),
+    radial-gradient(2px 2px at 68% 98%, rgba(255,236,180,1), transparent 66%),
+    radial-gradient(2.5px 2.5px at 84% 95%, rgba(255,170,50,1), transparent 66%),
+    radial-gradient(2px 2px at 7% 91%, rgba(255,194,26,.9), transparent 66%);
+}
+.ci-embers::after{
+  background-image:
+    radial-gradient(2.5px 2.5px at 22% 99%, rgba(255,210,70,.95), transparent 66%),
+    radial-gradient(2px 2px at 44% 96%, rgba(255,236,180,.95), transparent 66%),
+    radial-gradient(3px 3px at 61% 98%, rgba(255,150,40,.9), transparent 66%),
+    radial-gradient(2px 2px at 92% 97%, rgba(255,194,26,.95), transparent 66%),
+    radial-gradient(2.5px 2.5px at 38% 92%, rgba(255,170,50,.8), transparent 66%);
+  animation-duration:23s;
+  animation-delay:-7s;
+}
+@keyframes ci-rise{
+  0%{transform:translateY(0);opacity:0;}
+  12%{opacity:.85;}
+  80%{opacity:.5;}
+  100%{transform:translateY(-58vh);opacity:0;}
+}
+
+/* ---------------- 页框 ---------------- */
+.ci-doc{
+  max-width:880px;
+  margin:0 auto;
+  padding:46px 26px 96px;
+}
+
+.ci-frame{
+  position:relative;
+  border:1px solid var(--ci-line);
+  padding:40px 46px 46px 54px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(255,122,24,.022) 27px 28px),
+    linear-gradient(180deg, rgba(255,122,24,.045), transparent 260px);
+  box-shadow:inset 0 0 70px rgba(255,90,20,.045);
+}
+/* 顶边一道烧灼线 */
+.ci-frame::before{
+  content:"";position:absolute;left:-1px;right:-1px;top:-1px;height:2px;
+  background:linear-gradient(90deg, var(--ci-ember), var(--ci-yellow) 42%, rgba(255,194,26,0));
+  box-shadow:0 0 20px rgba(255,110,20,.6);
+}
+/* 左侧刻度轨 */
+.ci-frame::after{
+  content:"";position:absolute;left:0;top:0;bottom:0;width:7px;
+  background:repeating-linear-gradient(0deg, rgba(255,122,24,.34) 0 1px, transparent 1px 15px);
+  opacity:.65;
+}
+
+/* ---------------- 报头 ---------------- */
+.ci-mast{
+  display:flex;align-items:center;gap:12px;
+  padding-bottom:14px;
+  border-bottom:1px solid var(--ci-line);
+  font-family:var(--ci-mono);font-size:10px;letter-spacing:.3em;
+  color:var(--ci-dim);
+}
+.ci-mast .spark{
+  width:7px;height:7px;flex:none;border-radius:50%;
+  background:var(--ci-yellow);
+  box-shadow:0 0 10px var(--ci-orange), 0 0 22px rgba(255,61,0,.8);
+  animation:ci-spark 2.4s ease-in-out infinite;
+}
+@keyframes ci-spark{50%{opacity:.35;transform:scale(.8);}}
+.ci-mast .zh{color:var(--ci-orange);letter-spacing:.22em;}
+.ci-mast .sn{margin-left:auto;letter-spacing:.2em;}
+
+/* ---------------- 标题 ---------------- */
+.ci-title{
+  margin:34px 0 0;
+  font-size:clamp(28px,4.6vw,46px);
+  line-height:1.32;
+  letter-spacing:.02em;
+  font-weight:700;
+  background:linear-gradient(180deg, var(--ci-pale) 0%, var(--ci-yellow) 46%, var(--ci-orange) 100%);
+  -webkit-background-clip:text;background-clip:text;
+  color:transparent;
+  filter:drop-shadow(0 0 22px rgba(255,110,20,.35));
+}
+.ci-sub{
+  margin-top:14px;
+  font-family:var(--ci-mono);
+  font-size:11px;letter-spacing:.26em;
+  color:var(--ci-orange);
+  opacity:.85;
+}
+.ci-meta{
+  margin-top:22px;padding:10px 0;
+  border-top:1px solid var(--ci-line-2);
+  border-bottom:1px solid var(--ci-line-2);
+  display:flex;flex-wrap:wrap;gap:6px 26px;
+  font-family:var(--ci-mono);
+  font-size:10.5px;letter-spacing:.18em;
+  color:var(--ci-dim);
+}
+.ci-meta b{color:var(--ci-ink-2);font-weight:400;}
+
+/* ---------------- 正文 ---------------- */
+.ci-body{margin-top:34px;max-width:66ch;}
+.ci-body p{
+  margin:0 0 1.15em;
+  color:var(--ci-ink);
+}
+.ci-body p:last-child{margin-bottom:0;}
+.ci-body em{color:var(--ci-ink-2);font-style:italic;}
+.ci-body strong{
+  color:var(--ci-yellow);font-weight:700;
+  text-shadow:0 0 14px rgba(255,150,40,.35);
+}
+.ci-body a{
+  color:var(--ci-yellow);
+  text-decoration:none;
+  border-bottom:1px dotted rgba(255,194,26,.5);
+}
+.ci-body a:hover{border-bottom-style:solid;}
+
+.ci-quote{
+  margin:28px 0;
+  padding:14px 0 14px 22px;
+  border-left:2px solid var(--ci-orange);
+  box-shadow:-2px 0 18px -6px rgba(255,122,24,.7);
+  font-style:italic;
+  font-size:15px;line-height:1.95;
+  color:var(--ci-ink-2);
+}
+
+/* 分隔：一条细线上挂一个发光的菱形 */
+.ci-break{
+  margin:40px 0;
+  height:1px;
+  background:linear-gradient(90deg, transparent, var(--ci-line), transparent);
+  position:relative;
+}
+.ci-break::after{
+  content:"";
+  position:absolute;left:50%;top:50%;
+  width:7px;height:7px;
+  transform:translate(-50%,-50%) rotate(45deg);
+  background:var(--ci-orange);
+  box-shadow:0 0 12px var(--ci-ember), 0 0 24px rgba(255,61,0,.55);
+}
+
+/* ---------------- 页脚 ---------------- */
+.ci-foot{
+  margin-top:56px;padding-top:18px;
+  border-top:1px solid var(--ci-line);
+}
+.ci-foot .tags{display:flex;flex-wrap:wrap;gap:8px;}
+.ci-foot .tags span{
+  padding:2px 9px;
+  border:1px solid var(--ci-line);
+  font-family:var(--ci-mono);font-size:10.5px;letter-spacing:.1em;
+  color:var(--ci-dim);
+}
+.ci-foot .by{
+  margin-top:14px;
+  font-family:var(--ci-mono);font-size:11px;letter-spacing:.16em;
+  color:var(--ci-dim);
+}
+
+.ci-back{
+  max-width:880px;margin:0 auto;padding:0 26px 56px;
+}
+.ci-back a{
+  font-family:var(--ci-mono);font-size:11px;letter-spacing:.16em;
+  color:var(--ci-orange);text-decoration:none;
+  border-bottom:1px dotted rgba(255,122,24,.6);
+  padding-bottom:2px;
+}
+.ci-back a:hover{color:var(--ci-yellow);border-bottom-style:solid;}
+
+/* ---------------- 窄屏 ---------------- */
+@media (max-width:700px){
+  body.ci{font-size:15px;line-height:2;}
+  .ci-doc{padding:24px 14px 70px;}
+  .ci-frame{padding:26px 20px 32px 28px;}
+  .ci-frame::after{width:5px;}
+  .ci-mast{font-size:9px;letter-spacing:.2em;gap:9px;}
+  .ci-mast .sn{display:none;}
+  .ci-back{padding:0 16px 44px;}
+}
+@media (prefers-reduced-motion:reduce){
+  .ci-crt::before,.ci-crt::after,
+  .ci-embers::before,.ci-embers::after,
+  .ci-mast .spark{animation:none;}
+  .ci-embers{display:none;}
+}
+
+/* ============================================================
+   诗行 / 折叠段（混沌分裂者的宣言用）
+   ------------------------------------------------------------
+   .ci-verse   一行一句，句间不空；断节用 .gap
+   .ci-reveal  展开段：checkbox，标签点开才出现
+   ============================================================ */
+.ci-verse{
+  margin:26px 0;
+  padding-left:20px;
+  border-left:2px solid rgba(255,122,24,.45);
+  box-shadow:-2px 0 22px -8px rgba(255,122,24,.8);
+}
+.ci-verse p{
+  margin:0;
+  font-size:15.5px;
+  line-height:2.25;
+  color:var(--ci-ink);
+}
+.ci-verse p.gap{margin-top:20px;}
+.ci-verse p.loud{
+  color:var(--ci-yellow);
+  text-shadow:0 0 16px rgba(255,150,40,.45);
+}
+.ci-verse .sign{
+  display:block;
+  margin-top:22px;
+  font-style:italic;
+  font-size:13.5px;
+  letter-spacing:.06em;
+  color:var(--ci-orange);
+  text-align:right;
+}
+.ci-verse .sign a{
+  color:inherit;
+  text-decoration:none;
+  border-bottom:1px dotted rgba(255,122,24,.6);
+}
+
+/* 折叠 */
+.ci-reveal{margin-top:34px;}
+.ci-reveal input{
+  position:absolute;opacity:0;pointer-events:none;width:0;height:0;
+}
+.ci-reveal label{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:9px 16px;
+  cursor:pointer;
+  border:1px solid rgba(255,122,24,.38);
+  background:linear-gradient(180deg, rgba(255,122,24,.10), rgba(255,122,24,.03));
+  font-family:var(--ci-mono);font-size:11px;letter-spacing:.22em;
+  color:var(--ci-orange);
+  transition:.15s;
+}
+.ci-reveal label:hover{
+  border-color:var(--ci-orange);
+  color:var(--ci-yellow);
+  box-shadow:0 0 20px rgba(255,122,24,.25);
+}
+.ci-reveal label .tri{transition:.18s;}
+.ci-reveal input:checked ~ label .tri{transform:rotate(90deg);}
+.ci-reveal .panel{
+  display:none;
+  margin-top:26px;
+  padding-top:26px;
+  border-top:1px dashed rgba(255,122,24,.28);
+}
+.ci-reveal input:checked ~ .panel{display:block;}
+.ci-reveal .panel > .note{
+  margin-bottom:18px;
+  font-family:var(--ci-mono);font-size:10.5px;letter-spacing:.2em;
+  color:var(--ci-dim);
+}

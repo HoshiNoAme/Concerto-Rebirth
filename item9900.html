@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-crt="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCP FOUNDATION · Item-9900「OBLIVION」</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/img/logo.png">
+<script>try{if(localStorage.getItem('crt')==='off')document.documentElement.dataset.crt='off';}catch(e){}</script>
+<!--
+  页面：档案详情
+  公共样式在 assets/css/style.css，交互在 assets/js/site.js。
+  注意：左导航在 5 个页面里各有一份（为了不依赖 JS 也能用），
+        加页面 / 改导航时，5 个 html 都要改一遍。
+-->
+</head>
+<body>
+
+<!-- CRT 效果层 -->
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="sweep" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <!-- SCP 基金会徽标（assets/img/logo.png，由源图染色生成） -->
+    <img class="brand-logo" src="assets/img/logo-crimson.png" alt="SCP 基金会徽标" height="30" width="32">
+    <div>
+      <div class="b-name">SCP FOUNDATION</div>
+      <div class="b-sub">SECURE · CONTAIN · PROTECT</div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <span class="chip hide-sm">终端 <b>NET-07</b></span>
+  <span class="chip">本地时间 <b id="clock">--:--:--</b></span>
+  <button class="btn" id="crtBtn" title="开/关显像管效果">CRT 开</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <nav class="nav-group nav-tree">
+      <a class="nav-item nav-root" href="foundation.html"><span class="lb">主页</span></a>
+      <div class="nav-item disabled"><span class="br">├──</span><span class="lb">作战记录「FOR THE LOOM」</span><span class="todo">TODO</span></div>
+      <a class="nav-item" href="mtf.html"><span class="br">├──</span><span class="lb">原创机动特遣队</span></a>
+      <a class="nav-item" href="archive.html"><span class="br">├──</span><span class="lb">异常项目列表</span></a>
+      <a class="nav-item" href="personnel.html"><span class="br">├──</span><span class="lb">相关人员档案</span></a>
+      <a class="nav-item" href="a11.html"><span class="br">├──</span><span class="lb">安保设施</span></a>
+      <a class="nav-item active" href="tech.html"><span class="br">├──</span><span class="lb">技术与协议</span></a>
+      <a class="nav-item" href="art.html"><span class="br">├──</span><span class="lb">其他艺术作品</span></a>
+      <a class="nav-item" href="tags.html"><span class="br">└──</span><span class="lb">标签索引</span></a>
+    
+  </nav>
+  </aside>
+
+  <main>
+    <section class="page active" data-page="s9354">
+      <div class="crumbs">
+        <a class="back" href="tech.html">← 返回 SCP 基金会 技术与协议</a>
+        <span style="margin:0 8px;"></span>主页：foundation / 技术与协议 / I-9900
+      </div>
+
+      <div class="dossier-h">
+        <div class="top">
+          <span class="scp-id">I-9900</span>
+          <span class="tag info">Item</span>
+          <span class="name">Item-9900（“OBLIVION”）</span>
+        </div>
+
+        <div class="acs">
+          <div class="acs-h"><span class="dot"></span>异常分级 · ACS<span class="right">Item-9900</span></div>
+          <div class="acs-grid">
+            <div class="acs-cell lv-na">
+              <div class="acs-k">项目编号</div><div class="acs-v">I-9900</div>
+              <div class="acs-meter"><b></b><b></b><b></b></div>
+            </div>
+            <div class="acs-cell lv-na">
+              <div class="acs-k">收容等级</div><div class="acs-v">不适用</div>
+              <div class="acs-meter"><b></b><b></b><b></b></div>
+            </div>
+            <div class="acs-cell lv-amida">
+              <div class="acs-k">扰动等级</div><div class="acs-v">AMIDA</div>
+              <div class="acs-meter"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></div>
+            </div>
+            <div class="acs-cell lv-na">
+              <div class="acs-k">风险等级</div><div class="acs-v">不适用</div>
+              <div class="acs-meter"><b></b><b></b><b></b><b></b><b></b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= 描述 ================= -->
+      <h3 class="sec-title"><span>描述</span><span class="tail">DESCRIPTION</span></h3>
+      <div class="prose">
+        <p>Item-9900指代SCP基金会建造的大型概念消杀设施“OBLIVION”。该设施依据<a href="scp20200.html">SCP-20200</a>产出的图纸建设，具体原理无法在其他条件下复现，亦无法理解。</p>
+        <p>Item-9900位于[数据删除]，占地约80平方米，由一个控制面板，一组休谟扰动阵列和一个Item-9901储罐组成。外壳使用粗制钢材铸造。控制面板的显示屏使用显像管制成，控制依靠外置物理按钮和旋钮。除Item-9901外，项目不需要其它供能。休谟扰动阵列在启动时将有规律地干扰休谟指数并消耗Item-9901，试启动后观测到多地气候异常，少部分违反物理定律或概率无限趋近于0的事件发生，部分物体个体因果律不完整等，推测其通过蝴蝶效应干扰因果律。从而达到抹除某概念的目的。</p>
+        <p>有将外壳、操作面板现代化的尝试，但现代化后设施不再可用，恢复后可用。</p>
+      </div>
+
+      <!-- ================= 附录 ================= -->
+      <h3 class="sec-title"><span>附录I9900-1：启动尝试</span><span class="tail">TRIAL</span></h3>
+
+      <div class="prose">
+        <p><b style="color:var(--fg-bright);">第一次尝试：</b></p>
+        <p>按下启动按键后，无反应。</p>
+        <p class="annot">批注：“把图纸上的液体配出来放进储罐里试试。”　——研究主管，C█████ K███</p>
+      </div>
+
+      <div class="prose" style="margin-top:28px;">
+        <p><b style="color:var(--fg-bright);">第二次尝试：</b></p>
+        <p>加入了Item-9901。</p>
+        <p>按下启动按钮后，操作面板的显示屏亮起，显示：</p>
+      </div>
+
+      <div class="obl">
+        <div class="t1">THE OBLIVION</div>
+        <div class="t2">定向概念消杀阵列</div>
+        <div class="say">Caspian Kian，<br>您想要消杀的概念是否是<span class="hl">“天文学”</span>？<span class="cur"></span></div>
+      </div>
+
+      <div class="prose">
+        <p>此前，研究主管C█████ K███的姓名从未公开。其表示：“启动时我正好就在想天文学”，推测项目通过模因手段捕获了其脑中外溢的微弱信息流。</p>
+        <p>C█████ K███按下了“否”按钮，消杀程序终止。显示“别撒谎。”后显示屏息屏。</p>
+      </div>
+
+      <div class="obl" style="margin-top:18px;">
+        <div class="say flat">别撒谎。</div>
+      </div>
+
+      <div class="prose" style="margin-top:26px;">
+        <p>当前，Item-9900被指定参与<a href="excision.html">大排异行动</a>，用于消杀“异常”概念。对其的一切实验暂停。为尽可能减小被<a href="scp9644b1.html">SCP-9644</a>察觉的可能，在剩余异常小于阈值时才可启动Item-9900。</p>
+      </div>
+
+      <a class="next" href="item9901.html">
+        <span class="k">下一篇</span>
+        <span class="m"><span class="no">Item-9901</span><span class="a">→</span></span>
+      </a>
+
+      <div class="doc-foot">
+        <div class="doc-tags">
+          <span class="dtag" data-tag="原创">[原创]</span>
+          <span class="dtag" data-tag="技术">[技术]</span>
+          <span class="dtag" data-tag="SCP基金会">[SCP基金会]</span>
+          <span class="dtag" data-tag="故事线I:织机至上">[故事线I:织机至上]</span>
+          <span class="dtag" data-tag="大排异">[大排异]</span>
+        </div>
+        <div class="doc-credit">
+          <p>本文作者：HOSHINOAME</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<footer class="statusbar">
+  <span class="sb"><span class="led"></span>连接稳定</span>
+  <span class="sb">节点 FOUND-07</span>
+  <span class="sb">加密 AES-256</span>
+  <span class="sb" id="sbPage">当前视图：Item-9900</span>
+  <span class="spacer"></span>
+  
+  <span class="cursor"></span>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

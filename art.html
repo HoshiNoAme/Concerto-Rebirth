@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-crt="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCP FOUNDATION · 其他艺术作品</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/img/logo.png">
+<script>try{if(localStorage.getItem('crt')==='off')document.documentElement.dataset.crt='off';}catch(e){}</script>
+<!--
+  页面：异常项目列表
+  公共样式在 assets/css/style.css，交互在 assets/js/site.js。
+  注意：左导航在 5 个页面里各有一份（为了不依赖 JS 也能用），
+        加页面 / 改导航时，5 个 html 都要改一遍。
+-->
+<link rel="stylesheet" href="assets/css/player.css">
+</head>
+<body>
+
+<!-- CRT 效果层 -->
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="sweep" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <!-- SCP 基金会徽标（assets/img/logo.png，由源图染色生成） -->
+    <img class="brand-logo" src="assets/img/logo.png" alt="SCP 基金会徽标" height="30" width="32">
+    <div>
+      <div class="b-name">SCP FOUNDATION</div>
+      <div class="b-sub">SECURE · CONTAIN · PROTECT</div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <span class="chip hide-sm">终端 <b>NET-07</b></span>
+  <span class="chip">本地时间 <b id="clock">--:--:--</b></span>
+  <button class="btn" id="crtBtn" title="开/关显像管效果">CRT 开</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <nav class="nav-group nav-tree">
+      <a class="nav-item nav-root" href="foundation.html"><span class="lb">主页</span></a>
+      <div class="nav-item disabled"><span class="br">├──</span><span class="lb">作战记录「FOR THE LOOM」</span><span class="todo">TODO</span></div>
+      <a class="nav-item" href="mtf.html"><span class="br">├──</span><span class="lb">原创机动特遣队</span></a>
+      <a class="nav-item" href="archive.html"><span class="br">├──</span><span class="lb">异常项目列表</span></a>
+      <a class="nav-item" href="personnel.html"><span class="br">├──</span><span class="lb">相关人员档案</span></a>
+      <a class="nav-item" href="a11.html"><span class="br">├──</span><span class="lb">安保设施</span></a>
+      <a class="nav-item" href="tech.html"><span class="br">├──</span><span class="lb">技术与协议</span></a>
+      <a class="nav-item active" href="art.html"><span class="br">├──</span><span class="lb">其他艺术作品</span></a>
+      <a class="nav-item" href="tags.html"><span class="br">└──</span><span class="lb">标签索引</span></a>
+    
+  </nav>
+  </aside>
+
+  <main>
+    <section class="page active" data-page="art">
+      <div class="crumbs">主页：foundation / <b>其他艺术作品</b></div>
+
+      <div class="pg-head">
+        <h1>其他艺术作品</h1>
+        <div class="sub">
+          正文与档案之外的东西都堆在这里：印出来的、录下来的、从别处截回来的。
+        </div>
+      </div>
+
+      <!-- ================= 机密档案袋 ================= -->
+      <h3 class="sec-title"><span>机密档案袋</span><span class="tail">POSTERS</span></h3>
+      <div class="prose">
+        <p>点条目进去。每份都是一张单独的页面。</p>
+      </div>
+
+      <div class="art-list">
+        <a class="art-row" href="poster-abandon.html">
+          <span class="no">01</span>
+          <span class="tt">背弃一切</span>
+          <span class="meta">大排异行动 · 2448×1079</span>
+          <span class="ind">→</span>
+        </a>
+        <div class="art-row soon">
+          <span class="no">02</span>
+          <span class="tt"><span class="ph">【占位】海报名称二</span></span>
+          <span class="meta">A3 · 20██</span>
+          <span class="ind">—</span>
+        </div>
+        <div class="art-row soon">
+          <span class="no">03</span>
+          <span class="tt"><span class="ph">【占位】海报名称三</span></span>
+          <span class="meta">A2 · 20██</span>
+          <span class="ind">—</span>
+        </div>
+      </div>
+
+      <!-- ================= 截获的无线电频段 ================= -->
+      <h3 class="sec-title" style="margin-top:58px;"><span>截获的无线电频段</span><span class="tail">AUDIO</span></h3>
+      <div class="prose">
+        <p>从各个频率上截下来的音频。点磁迹播放，波形会显示在上面的屏里。</p>
+      </div>
+
+      <!-- 接收机 -->
+      <div class="deck" id="deck">
+        <i class="screw tl"></i><i class="screw tr"></i>
+        <i class="screw bl"></i><i class="screw br"></i>
+
+        <div class="deck-top">
+          <span class="led" aria-hidden="true"></span>
+          <span>RECEIVER</span>
+          <span class="ch">CH-▶ <b id="dk-ch">01</b></span>
+          <span class="tm" id="dk-time">00:00 / --:--</span>
+        </div>
+
+        <div class="deck-body">
+          <div class="reels" aria-hidden="true">
+            <span class="reel"></span><span class="reel"></span>
+          </div>
+
+          <div class="screen">
+            <canvas id="viz" aria-hidden="true"></canvas>
+            <div class="txt">
+              <div class="t1" id="dk-title">NO SIGNAL</div>
+              <div class="t2" id="dk-sub">未选择频段</div>
+            </div>
+            <div class="scan" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="deck-ctrl">
+          <div class="vu" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+            <i></i><i></i><i></i><i></i><i></i><i></i>
+          </div>
+          <div class="btns">
+            <button class="btn" id="dk-prev" type="button">◀◀<span class="lbl">PREV</span></button>
+            <button class="btn play" id="dk-play" type="button">▶<span class="lbl">PLAY</span></button>
+            <button class="btn" id="dk-next" type="button">▶▶<span class="lbl">NEXT</span></button>
+          </div>
+          <div class="knob" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <audio id="dk-audio" preload="metadata"></audio>
+
+      <ul class="trk">
+          <li>
+            <button type="button" data-no="01" data-title="【占位】频段名称一" data-freq="███.█ MHz" data-src="">
+              <span class="no">01</span>
+              <span class="tt">【占位】频段名称一</span>
+              <span class="fq">███.█ MHz</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-no="02" data-title="【占位】频段名称二" data-freq="███.█ MHz" data-src="">
+              <span class="no">02</span>
+              <span class="tt">【占位】频段名称二</span>
+              <span class="fq">███.█ MHz</span>
+            </button>
+          </li>
+          <li>
+            <button type="button" data-no="03" data-title="【占位】频段名称三" data-freq="███.█ MHz" data-src="">
+              <span class="no">03</span>
+              <span class="tt">【占位】频段名称三</span>
+              <span class="fq">███.█ MHz</span>
+            </button>
+          </li>
+      </ul>
+
+      <div class="radio-note">放音频：丢进 <code>assets/audio/</code>，把上面对应磁迹的 data-src 填上路径即可。</div>
+    </section>
+
+  </main>
+</div>
+
+<footer class="statusbar">
+  <span class="sb"><span class="led"></span>连接稳定</span>
+  <span class="sb">节点 FOUND-07</span>
+  <span class="sb">加密 AES-256</span>
+  <span class="sb" id="sbPage">当前视图：其他艺术作品</span>
+  <span class="spacer"></span>
+  
+  <span class="cursor"></span>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/player.js"></script>
+</body>
+</html>

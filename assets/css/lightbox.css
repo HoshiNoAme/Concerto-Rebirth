@@ -1,0 +1,103 @@
+/* ============================================================
+   5.20 海报并列 + 灯箱
+   ------------------------------------------------------------
+   .poster-pair  两张并排（窄屏自动叠起来）
+   .poster-shot  可点的画框，右上角一个「放大」角标
+   .lightbox           灯箱：fixed 覆盖层，点图切「适应屏幕 / 原尺寸」
+   ============================================================ */
+.poster-pair{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  margin-top:22px;
+}
+.poster-pair .poster{margin-top:0;}
+
+.poster-shot{
+  position:relative;
+  display:block;
+  border:1px solid var(--line);
+  background:#040a06;
+  padding:7px;
+  text-decoration:none;
+  transition:.16s;
+}
+.poster-shot:hover{border-color:var(--line-hot);}
+.poster-shot img{display:block;width:100%;height:auto;}
+.poster-shot .zoom{
+  position:absolute;right:12px;bottom:12px;
+  padding:3px 9px;
+  font-family:var(--mono);font-size:9.5px;letter-spacing:.16em;
+  color:var(--fg-dim);
+  background:rgba(4,10,6,.82);
+  border:1px solid var(--line);
+  opacity:0;transition:.16s;
+}
+.poster-shot:hover .zoom{opacity:1;}
+.poster-shot .shot-cap{
+  display:block;margin-top:8px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  color:var(--fg-mute);
+}
+
+/* ---------------- 灯箱 ---------------- */
+.lightbox{
+  /* 站点顶栏 / 状态栏是 8000，扫描线层是 9000
+     —— 灯箱要盖住前者、留在后者下面，正好还能吃到扫描线 */
+  position:fixed;inset:0;z-index:8500;
+  display:none;
+  background:rgba(2,6,4,.94);
+  backdrop-filter:blur(3px);
+}
+.lightbox.on{display:block;}
+.lightbox .lightbox-scroll{
+  position:absolute;inset:0;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  padding:56px 28px 28px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.lightbox img{
+  display:block;
+  max-width:100%;
+  max-height:calc(100vh - 84px);
+  width:auto;height:auto;
+  cursor:zoom-in;
+  box-shadow:0 24px 80px rgba(0,0,0,.8);
+}
+.lightbox.zoomed .lightbox-scroll{align-items:flex-start;justify-content:flex-start;}
+.lightbox.zoomed img{
+  max-width:none;max-height:none;
+  cursor:zoom-out;
+}
+.lightbox .lightbox-bar{
+  position:absolute;left:0;right:0;top:0;
+  display:flex;align-items:center;gap:14px;
+  padding:10px 16px;
+  background:linear-gradient(180deg, rgba(2,6,4,.9), transparent);
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;
+  color:var(--fg-dim);
+  z-index:1;
+  pointer-events:none;
+}
+.lightbox .lightbox-hint{color:var(--fg-mute);}
+.lightbox .lightbox-x{
+  pointer-events:auto;
+  margin-left:auto;
+  width:30px;height:30px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;line-height:1;
+  color:var(--fg);
+  background:none;border:1px solid var(--line);
+  border-radius:3px;cursor:pointer;
+}
+.lightbox .lightbox-x:hover{border-color:var(--line-hot);color:var(--fg-bright);}
+
+@media (max-width:700px){
+  .poster-pair{grid-template-columns:1fr;}
+  .lightbox .lightbox-scroll{padding:52px 12px 12px;}
+  .lightbox img{max-height:calc(100vh - 70px);}
+  .poster-shot .zoom{opacity:1;}
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-crt="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCP FOUNDATION · Item-9901「失乐园」</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/img/logo.png">
+<script>try{if(localStorage.getItem('crt')==='off')document.documentElement.dataset.crt='off';}catch(e){}</script>
+<!--
+  页面：档案详情
+  公共样式在 assets/css/style.css，交互在 assets/js/site.js。
+  注意：左导航在 5 个页面里各有一份（为了不依赖 JS 也能用），
+        加页面 / 改导航时，5 个 html 都要改一遍。
+-->
+</head>
+<body>
+
+<!-- CRT 效果层 -->
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="sweep" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <!-- SCP 基金会徽标（assets/img/logo.png，由源图染色生成） -->
+    <img class="brand-logo" src="assets/img/logo-crimson.png" alt="SCP 基金会徽标" height="30" width="32">
+    <div>
+      <div class="b-name">SCP FOUNDATION</div>
+      <div class="b-sub">SECURE · CONTAIN · PROTECT</div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <span class="chip hide-sm">终端 <b>NET-07</b></span>
+  <span class="chip">本地时间 <b id="clock">--:--:--</b></span>
+  <button class="btn" id="crtBtn" title="开/关显像管效果">CRT 开</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <nav class="nav-group nav-tree">
+      <a class="nav-item nav-root" href="foundation.html"><span class="lb">主页</span></a>
+      <div class="nav-item disabled"><span class="br">├──</span><span class="lb">作战记录「FOR THE LOOM」</span><span class="todo">TODO</span></div>
+      <a class="nav-item" href="mtf.html"><span class="br">├──</span><span class="lb">原创机动特遣队</span></a>
+      <a class="nav-item" href="archive.html"><span class="br">├──</span><span class="lb">异常项目列表</span></a>
+      <a class="nav-item" href="personnel.html"><span class="br">├──</span><span class="lb">相关人员档案</span></a>
+      <a class="nav-item" href="a11.html"><span class="br">├──</span><span class="lb">安保设施</span></a>
+      <a class="nav-item active" href="tech.html"><span class="br">├──</span><span class="lb">技术与协议</span></a>
+      <a class="nav-item" href="art.html"><span class="br">├──</span><span class="lb">其他艺术作品</span></a>
+      <a class="nav-item" href="tags.html"><span class="br">└──</span><span class="lb">标签索引</span></a>
+    
+  </nav>
+  </aside>
+
+  <main>
+    <section class="page active" data-page="s9354">
+      <div class="crumbs">
+        <a class="back" href="tech.html">← 返回 SCP 基金会 技术与协议</a>
+        <span style="margin:0 8px;"></span>主页：foundation / 技术与协议 / I-9901
+      </div>
+
+      <div class="dossier-h">
+        <div class="top">
+          <span class="scp-id">I-9901</span>
+          <span class="tag info">Item</span>
+          <span class="name">Item-9901（“<em><strong>失乐园</strong></em>”）</span>
+        </div>
+
+        <div class="acs">
+          <div class="acs-h"><span class="dot"></span>异常分级 · ACS<span class="right">Item-9901</span></div>
+          <div class="acs-grid">
+            <div class="acs-cell lv-na">
+              <div class="acs-k">项目编号</div><div class="acs-v">I-9901</div>
+              <div class="acs-meter"><b></b><b></b><b></b></div>
+            </div>
+            <div class="acs-cell lv-na">
+              <div class="acs-k">收容等级</div><div class="acs-v">不适用</div>
+              <div class="acs-meter"><b></b><b></b><b></b></div>
+            </div>
+            <div class="acs-cell lv-na">
+              <div class="acs-k">扰动等级</div><div class="acs-v">不适用</div>
+              <div class="acs-meter"><b></b><b></b><b></b><b></b><b></b></div>
+            </div>
+            <div class="acs-cell lv-critical">
+              <div class="acs-k">风险等级</div><div class="acs-v">CRITICAL</div>
+              <div class="acs-meter"><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================= 描述 ================= -->
+      <h3 class="sec-title"><span>描述</span><span class="tail">DESCRIPTION</span></h3>
+      <div class="prose">
+        <p>Item-9901是一种异常液体，配方来源自<a href="scp20200.html">SCP-20200</a>的产出。项目的成分是已知的，项目可以被生产，但无法解明其异常特性与成分的关系。当前，Area-12被指定生产项目。</p>
+        <p>项目表现为极淡蓝色的清澈液体，粘性低。</p>
+        <p>当某物体接触项目达到一定阈值后，该物体原本的物理结构和外观将逐渐变形扭曲，最终转化为纯粹，无法认知但可以被记忆的概念团。这一现象确信是一种熵减。</p>
+        <p>当项目被生产出73时后，其周围的现实结构亦会逐渐具象化，最终成为极少量的<a href="scp000.html">SCP-000-2</a>。因此，被生产出的项目在70时内必须被利用或被销毁。</p>
+        <p><a href="scp000.html">SCP-000</a>的运作需要使用Item-9901，以引导<a href="scp001.html">SCP-001</a>。</p>
+        <p><a href="mtf.html">MTF-Theta-11</a>的<a href="mtf-drizzle.html">时序干涉专员</a>需要每月注射█ml项目。</p>
+      </div>
+
+      <a class="next" href="item9900.html">
+        <span class="k">上一篇</span>
+        <span class="m"><span class="no">Item-9900</span><span class="a">←</span></span>
+      </a>
+
+      <div class="doc-foot">
+        <div class="doc-tags">
+          <span class="dtag" data-tag="原创">[原创]</span>
+          <span class="dtag" data-tag="技术">[技术]</span>
+          <span class="dtag" data-tag="MTFT11">[MTFT11]</span>
+          <span class="dtag" data-tag="SCP基金会">[SCP基金会]</span>
+          <span class="dtag" data-tag="故事线I:织机至上">[故事线I:织机至上]</span>
+          <span class="dtag" data-tag="大排异">[大排异]</span>
+        </div>
+        <div class="doc-credit">
+          <p>本文作者：HOSHINOAME</p>
+        </div>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<footer class="statusbar">
+  <span class="sb"><span class="led"></span>连接稳定</span>
+  <span class="sb">节点 FOUND-07</span>
+  <span class="sb">加密 AES-256</span>
+  <span class="sb" id="sbPage">当前视图：Item-9901</span>
+  <span class="spacer"></span>
+  
+  <span class="cursor"></span>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

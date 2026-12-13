@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-crt="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCP FOUNDATION · 标签索引</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/img/logo.png">
+<script>try{if(localStorage.getItem('crt')==='off')document.documentElement.dataset.crt='off';}catch(e){}</script>
+<!--
+  页面：异常项目列表
+  公共样式在 assets/css/style.css，交互在 assets/js/site.js。
+  注意：左导航在 5 个页面里各有一份（为了不依赖 JS 也能用），
+        加页面 / 改导航时，5 个 html 都要改一遍。
+-->
+</head>
+<body>
+
+<!-- CRT 效果层 -->
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="sweep" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <!-- SCP 基金会徽标（assets/img/logo.png，由源图染色生成） -->
+    <img class="brand-logo" src="assets/img/logo.png" alt="SCP 基金会徽标" height="30" width="32">
+    <div>
+      <div class="b-name">SCP FOUNDATION</div>
+      <div class="b-sub">SECURE · CONTAIN · PROTECT</div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <span class="chip hide-sm">终端 <b>NET-07</b></span>
+  <span class="chip">本地时间 <b id="clock">--:--:--</b></span>
+  <button class="btn" id="crtBtn" title="开/关显像管效果">CRT 开</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <nav class="nav-group nav-tree">
+      <a class="nav-item nav-root" href="foundation.html"><span class="lb">主页</span></a>
+      <div class="nav-item disabled"><span class="br">├──</span><span class="lb">作战记录「FOR THE LOOM」</span><span class="todo">TODO</span></div>
+      <a class="nav-item" href="mtf.html"><span class="br">├──</span><span class="lb">原创机动特遣队</span></a>
+      <a class="nav-item" href="archive.html"><span class="br">├──</span><span class="lb">异常项目列表</span></a>
+      <a class="nav-item" href="personnel.html"><span class="br">├──</span><span class="lb">相关人员档案</span></a>
+      <a class="nav-item" href="a11.html"><span class="br">├──</span><span class="lb">安保设施</span></a>
+      <a class="nav-item" href="tech.html"><span class="br">├──</span><span class="lb">技术与协议</span></a>
+      <a class="nav-item" href="art.html"><span class="br">├──</span><span class="lb">其他艺术作品</span></a>
+      <a class="nav-item active" href="tags.html"><span class="br">└──</span><span class="lb">标签索引</span></a>
+    
+  </nav>
+
+  </aside>
+
+  <main>
+    <section class="page active" data-page="tags">
+      <div class="crumbs">主页：foundation / <b>标签索引</b></div>
+
+      <h1 style="margin:18px 0 6px;">标签索引</h1>
+      <p style="margin:0 0 4px;color:var(--fg-dim);font-size:13.5px;line-height:1.9;">
+        66 个标签，按类别分组，组内按收录数量排列。点任意一个，结果会列在下面。
+      </p>
+
+      <div class="tgr" id="tgr" hidden>
+        <div class="tgr-h">
+          <span class="fl">标签</span><b id="tgrTag"></b>
+          <span class="n" id="tgrN"></span>
+          <a class="x" href="tags.html">✕ 清除</a>
+        </div>
+        <div class="tgr-list" id="tgrList"></div>
+      </div>
+
+      <div class="tg-group">
+        <div class="tg-head"><span>原创性标签</span><span class="n">2 个</span></div>
+        <div class="tg-wrap"><a class="tg" href="#tag=原创">原创<span class="c">32</span></a><a class="tg" href="#tag=非完全原创">非完全原创<span class="c">13</span></a></div>
+      </div>
+
+      <div class="tg-group">
+        <div class="tg-head"><span>条目类型</span><span class="n">7 个</span></div>
+        <div class="tg-wrap"><a class="tg" href="#tag=scp">scp<span class="c">22</span></a><a class="tg" href="#tag=角色">角色<span class="c">13</span></a><a class="tg" href="#tag=故事">故事<span class="c">9</span></a><a class="tg" href="#tag=技术">技术<span class="c">8</span></a><a class="tg" href="#tag=其他艺术作品">其他艺术作品<span class="c">1</span></a><a class="tg" href="#tag=图片">图片<span class="c">1</span></a><a class="tg" href="#tag=设施">设施<span class="c">1</span></a></div>
+      </div>
+
+      <div class="tg-group">
+        <div class="tg-head"><span>等级</span><span class="n">5 个</span></div>
+        <div class="tg-wrap"><a class="tg" href="#tag=keter">keter<span class="c">8</span></a><a class="tg" href="#tag=safe">safe<span class="c">5</span></a><a class="tg" href="#tag=apollyon">apollyon<span class="c">2</span></a><a class="tg" href="#tag=euclid">euclid<span class="c">1</span></a><a class="tg" href="#tag=thaumiel">thaumiel<span class="c">1</span></a></div>
+      </div>
+
+      <div class="tg-group">
+        <div class="tg-head"><span>阵营或组织</span><span class="n">14 个</span></div>
+        <div class="tg-wrap"><a class="tg" href="#tag=SCP基金会">SCP基金会<span class="c">15</span></a><a class="tg" href="#tag=MTFT11">MTFT11<span class="c">8</span></a><a class="tg" href="#tag=混沌分裂者">混沌分裂者<span class="c">6</span></a><a class="tg" href="#tag=全球超自然联盟">全球超自然联盟<span class="c">5</span></a><a class="tg" href="#tag=苦难笼">苦难笼<span class="c">5</span></a><a class="tg" href="#tag=调度员">调度员<span class="c">4</span></a><a class="tg" href="#tag=基金会制造">基金会制造<span class="c">3</span></a><a class="tg" href="#tag=工程师">工程师<span class="c">3</span></a><a class="tg" href="#tag=织机">织机<span class="c">3</span></a><a class="tg" href="#tag=无阵营">无阵营<span class="c">2</span></a><a class="tg" href="#tag=特异事故处">特异事故处<span class="c">2</span></a><a class="tg" href="#tag=蛇之手">蛇之手<span class="c">2</span></a><a class="tg" href="#tag=武装小组环流">武装小组环流<span class="c">1</span></a><a class="tg" href="#tag=被放逐者之图书馆">被放逐者之图书馆<span class="c">1</span></a></div>
+      </div>
+
+      <div class="tg-group">
+        <div class="tg-head"><span>故事线</span><span class="n">3 个</span></div>
+        <div class="tg-wrap"><a class="tg" href="#tag=故事线I:织机至上">故事线I:织机至上<span class="c">14</span></a><a class="tg" href="#tag=故事线II:幻灭光阴">故事线II:幻灭光阴<span class="c">5</span></a><a class="tg" href="#tag=故事线III:遗落彼域的悲歌">故事线III:遗落彼域的悲歌<span class="c">3</span></a></div>
+      </div>
+
+      <div class="tg-group">
+        <div class="tg-head"><span>角色分量</span><span class="n">2 个</span></div>
+        <div class="tg-wrap"><a class="tg" href="#tag=主角">主角<span class="c">10</span></a><a class="tg" href="#tag=次要角色">次要角色<span class="c">3</span></a></div>
+      </div>
+
+      <div class="tg-group">
+        <div class="tg-head"><span>题材或内容</span><span class="n">23 个</span></div>
+        <div class="tg-wrap"><a class="tg" href="#tag=模因">模因<span class="c">4</span></a><a class="tg" href="#tag=认知危害">认知危害<span class="c">4</span></a><a class="tg" href="#tag=meta">meta<span class="c">3</span></a><a class="tg" href="#tag=感染">感染<span class="c">3</span></a><a class="tg" href="#tag=神性">神性<span class="c">3</span></a><a class="tg" href="#tag=类寄生虫">类寄生虫<span class="c">3</span></a><a class="tg" href="#tag=人形">人形<span class="c">2</span></a><a class="tg" href="#tag=宇宙恐怖">宇宙恐怖<span class="c">2</span></a><a class="tg" href="#tag=暴雨">暴雨<span class="c">2</span></a><a class="tg" href="#tag=物件">物件<span class="c">2</span></a><a class="tg" href="#tag=现实扭曲">现实扭曲<span class="c">2</span></a><a class="tg" href="#tag=creepypasta">creepypasta<span class="c">1</span></a><a class="tg" href="#tag=人体改造">人体改造<span class="c">1</span></a><a class="tg" href="#tag=奇术">奇术<span class="c">1</span></a><a class="tg" href="#tag=巨构">巨构<span class="c">1</span></a><a class="tg" href="#tag=植物">植物<span class="c">1</span></a><a class="tg" href="#tag=概念">概念<span class="c">1</span></a><a class="tg" href="#tag=社交媒体叙事">社交媒体叙事<span class="c">1</span></a><a class="tg" href="#tag=网络梗">网络梗<span class="c">1</span></a><a class="tg" href="#tag=论坛体">论坛体<span class="c">1</span></a><a class="tg" href="#tag=超维度">超维度<span class="c">1</span></a><a class="tg" href="#tag=身体恐怖">身体恐怖<span class="c">1</span></a><a class="tg" href="#tag=非欧">非欧<span class="c">1</span></a></div>
+      </div>
+
+      <div class="tg-group">
+        <div class="tg-head"><span>文档编号或人名</span><span class="n">8 个</span></div>
+        <div class="tg-wrap"><a class="tg" href="#tag=912">912<span class="c">3</span></a><a class="tg" href="#tag=Howaito">Howaito<span class="c">3</span></a><a class="tg" href="#tag=9279">9279<span class="c">2</span></a><a class="tg" href="#tag=2490">2490<span class="c">1</span></a><a class="tg" href="#tag=4rrat">4rrat<span class="c">1</span></a><a class="tg" href="#tag=9021">9021<span class="c">1</span></a><a class="tg" href="#tag=Karl">Karl<span class="c">1</span></a><a class="tg" href="#tag=Vesper_HoshiNoAme">Vesper_HoshiNoAme<span class="c">1</span></a></div>
+      </div>
+
+      <div class="tg-group">
+        <div class="tg-head"><span>未归类</span><span class="n">2 个</span></div>
+        <div class="tg-wrap"><a class="tg" href="#tag=大排异">大排异<span class="c">7</span></a><a class="tg" href="#tag=001提案">001提案<span class="c">1</span></a></div>
+      </div>
+
+    </section>
+  </main>
+
+<script>
+/* ============================================================
+   标签检索：目录写死在页面里，点标签就地出结果
+   ------------------------------------------------------------
+   51 个带标签的页面 —— 不只有异常项目列表里那 17 张卡，
+   技术 / 人物 / 作品也都在这儿，所以不用跳去 archive。
+   ============================================================ */
+(function () {
+  var CATALOG = [{"h": "9098A.html", "t": "当旧日分崩离析之时……", "k": "条目", "lv": "", "tag": ["原创", "scp", "故事", "感染", "类寄生虫", "creepypasta"]}, {"h": "9098c.html", "t": "该怎么去挣扎……", "k": "条目", "lv": "", "tag": ["原创", "scp", "故事", "感染", "类寄生虫"]}, {"h": "a11.html", "t": "Area-11 受保护性监察特外区域", "k": "人物", "lv": "", "tag": ["设施", "MTFT11", "故事线I:织机至上"]}, {"h": "amber.html", "t": "MK. IX 突击型机动外骨骼（琥珀套装）", "k": "技术", "lv": "", "tag": ["原创", "故事", "技术", "全球超自然联盟"]}, {"h": "cff.html", "t": "异常材料文档 混沌拟合液", "k": "技术", "lv": "", "tag": ["原创", "故事", "技术"]}, {"h": "ci-engineer.html", "t": "POI-CI-001「工程师」", "k": "人物", "lv": "", "tag": ["非完全原创", "角色", "混沌分裂者", "故事线II:幻灭光阴", "主角", "大排异"]}, {"h": "ci-manifesto.html", "t": "混沌分裂者 · 使命宣言", "k": "文档", "lv": "", "tag": ["原创", "故事", "混沌分裂者", "故事线II:幻灭光阴", "大排异"]}, {"h": "excision.html", "t": "大排异行动 · OPERATION THE EXCISION", "k": "文档", "lv": "", "tag": ["非完全原创", "SCP基金会", "故事线I:织机至上", "大排异"]}, {"h": "fou-howaito.html", "t": "Site-17 人事档案 Howaito", "k": "人物", "lv": "", "tag": ["原创", "角色", "SCP基金会", "故事线III:遗落彼域的悲歌", "主角", "社交媒体叙事", "论坛体", "912", "9279", "Howaito"]}, {"h": "goc9347.html", "t": "KTE-9347 调度员，安魂曲", "k": "条目", "lv": "", "tag": ["原创", "scp", "调度员", "人形", "身体恐怖"]}, {"h": "goc9348.html", "t": "UTE-9348 调度员，礻", "k": "条目", "lv": "", "tag": ["原创", "scp", "调度员", "故事线I:织机至上"]}, {"h": "goc9349.html", "t": "UTE-9349 杀戮与守望之神", "k": "条目", "lv": "", "tag": ["原创", "scp", "调度员", "故事线I:织机至上", "人形", "神性"]}, {"h": "htim9990.html", "t": "HTIM9990「白夜」", "k": "技术", "lv": "", "tag": ["原创", "技术", "全球超自然联盟", "故事线I:织机至上", "物件", "奇术", "暴雨", "大排异"]}, {"h": "item9900.html", "t": "Item-9900「OBLIVION」", "k": "技术", "lv": "", "tag": ["原创", "技术", "SCP基金会", "故事线I:织机至上", "大排异"]}, {"h": "item9901.html", "t": "Item-9901「失乐园」", "k": "技术", "lv": "", "tag": ["原创", "技术", "MTFT11", "SCP基金会", "故事线I:织机至上", "大排异"]}, {"h": "ivory.html", "t": "心智重构工程「象牙塔」", "k": "条目", "lv": "", "tag": ["原创", "scp", "SCP基金会", "苦难笼", "基金会制造"]}, {"h": "lilith.html", "t": "POI-9261-1「莉莉丝」", "k": "人物", "lv": "", "tag": ["非完全原创", "角色", "无阵营", "主角", "现实扭曲", "meta"]}, {"h": "mtf-acolyte.html", "t": "Acolyte · MTF-Theta-11", "k": "人物", "lv": "", "tag": ["原创", "角色", "MTFT11", "SCP基金会", "主角"]}, {"h": "mtf-arctic.html", "t": "Arctic · MTF-Theta-11", "k": "人物", "lv": "", "tag": ["原创", "角色", "MTFT11", "SCP基金会", "主角"]}, {"h": "mtf-drizzle.html", "t": "Drizzle · MTF-Theta-11", "k": "人物", "lv": "", "tag": ["原创", "角色", "MTFT11", "SCP基金会", "主角"]}, {"h": "mtf-fallacy.html", "t": "Fallacy · MTF-Theta-11", "k": "人物", "lv": "", "tag": ["非完全原创", "角色", "MTFT11", "SCP基金会", "主角"]}, {"h": "mtf-pulse.html", "t": "Pulse · MTF-Theta-11", "k": "人物", "lv": "", "tag": ["原创", "角色", "MTFT11", "SCP基金会", "主角"]}, {"h": "mtf-quasar.html", "t": "Quasar · MTF-Theta-11", "k": "人物", "lv": "", "tag": ["原创", "角色", "MTFT11", "SCP基金会", "主角", "网络梗"]}, {"h": "oacm.html", "t": "O.A.C.M 技术白皮书", "k": "技术", "lv": "", "tag": ["原创", "scp", "故事", "技术", "全球超自然联盟"]}, {"h": "pend.html", "t": "处置协议：终末", "k": "文档", "lv": "", "tag": ["原创", "故事", "织机", "故事线I:织机至上"]}, {"h": "poster-abandon.html", "t": "背弃一切", "k": "作品", "lv": "", "tag": ["图片", "其他艺术作品", "SCP基金会", "大排异"]}, {"h": "q1280.html", "t": "异常材料档案 Q1280 共相合金", "k": "技术", "lv": "", "tag": ["原创", "故事", "技术", "织机"]}, {"h": "scp000.html", "t": "SCP-000 · 织机", "k": "条目", "lv": "SAFE", "tag": ["原创", "scp", "safe", "SCP基金会", "基金会制造", "混沌分裂者", "织机", "工程师", "故事线I:织机至上", "故事线II:幻灭光阴", "巨构"]}, {"h": "scp001.html", "t": "SCP-001「暴雨」", "k": "条目", "lv": "KETER", "tag": ["原创", "scp", "keter", "apollyon", "故事线I:织机至上", "神性", "宇宙恐怖", "暴雨", "001提案"]}, {"h": "scp181.html", "t": "SCP-181", "k": "条目", "lv": "KETER", "tag": ["非完全原创", "scp", "keter", "混沌分裂者", "工程师", "故事线II:幻灭光阴", "Karl"]}, {"h": "scp20200.html", "t": "SCP-20200 禁忌的边境线Σ", "k": "条目", "lv": "SAFE", "tag": ["非完全原创", "scp", "safe"]}, {"h": "scp2490.html", "t": "SCP-2490", "k": "条目", "lv": "KETER", "tag": ["非完全原创", "scp", "keter", "混沌分裂者", "工程师", "故事线II:幻灭光阴", "2490"]}, {"h": "scp9098.html", "t": "SCP-9098", "k": "条目", "lv": "KETER", "tag": ["非完全原创", "scp", "keter", "感染", "类寄生虫"]}, {"h": "scp912.html", "t": "SCP-912", "k": "条目", "lv": "EUCLID", "tag": ["非完全原创", "scp", "euclid", "故事线III:遗落彼域的悲歌", "912", "Howaito"]}, {"h": "scp9261.html", "t": "SCP-9261", "k": "条目", "lv": "SAFE", "tag": ["非完全原创", "scp", "safe", "模因", "认知危害", "超维度", "非欧", "概念"]}, {"h": "scp9279.html", "t": "SCP-9279", "k": "条目", "lv": "KETER", "tag": ["原创", "scp", "keter", "故事线III:遗落彼域的悲歌", "912", "9279", "Howaito"]}, {"h": "scp9347.html", "t": "SCP-9347", "k": "条目", "lv": "SAFE", "tag": ["原创", "scp", "safe", "调度员", "物件"]}, {"h": "scp9354.html", "t": "SCP-9354「至纯至净的明天」", "k": "技术", "lv": "SAFE", "tag": ["原创", "scp", "技术", "safe", "SCP基金会", "苦难笼", "基金会制造", "人体改造"]}, {"h": "scp9644.html", "t": "SCP-9644 · 苦难笼", "k": "条目", "lv": "KETER", "tag": ["原创", "scp", "keter", "apollyon", "苦难笼", "模因", "认知危害", "神性", "宇宙恐怖", "meta"]}, {"h": "scp9644b.html", "t": "SCP-9644-B · 高密级", "k": "条目", "lv": "KETER", "tag": ["原创", "scp", "keter", "苦难笼", "故事线I:织机至上", "模因", "认知危害"]}, {"h": "scp9644b1.html", "t": "SCP-9644-B-1", "k": "条目", "lv": "KETER", "tag": ["非完全原创", "scp", "keter", "苦难笼", "故事线I:织机至上"]}, {"h": "scp9926.html", "t": "SCP-9926", "k": "条目", "lv": "THAUMIEL", "tag": ["原创", "scp", "thaumiel", "故事线I:织机至上", "植物", "Vesper_HoshiNoAme"]}, {"h": "sh-cir.html", "t": "蛇之手 · 武装小组“环流”", "k": "人物", "lv": "", "tag": ["非完全原创", "角色", "蛇之手", "武装小组环流", "被放逐者之图书馆", "次要角色"]}, {"h": "strike-9021.html", "t": "攻击小组 9021", "k": "人物", "lv": "", "tag": ["原创", "角色", "全球超自然联盟", "次要角色", "9021"]}, {"h": "tr-001.html", "t": "《协奏曲协议》", "k": "文档", "lv": "", "tag": ["原创", "故事", "SCP基金会", "混沌分裂者", "蛇之手", "特异事故处", "全球超自然联盟", "故事线I:织机至上"]}, {"h": "uiu-4rrat.html", "t": "特异事故处 · 第四先遣评估特工组 4RRAT", "k": "人物", "lv": "", "tag": ["原创", "角色", "特异事故处", "次要角色", "4rrat"]}, {"h": "vh.html", "t": "POI-9926-1「记述人」", "k": "人物", "lv": "", "tag": ["非完全原创", "角色", "无阵营", "主角", "模因", "认知危害", "现实扭曲", "meta"]}];
+
+  var box  = document.getElementById('tgr');
+  var head = document.getElementById('tgrTag');
+  var num  = document.getElementById('tgrN');
+  var list = document.getElementById('tgrList');
+  if (!box) return;
+
+  function show(tag) {
+    var hits = CATALOG.filter(function (e) { return e.tag.indexOf(tag) >= 0; });
+    head.textContent = '[' + tag + ']';
+    num.textContent = hits.length + ' 条';
+    list.innerHTML = '';
+    if (!hits.length) {
+      var d = document.createElement('div');
+      d.className = 'tgr-empty';
+      d.textContent = '没有带这个标签的条目。';
+      list.appendChild(d);
+    } else {
+      hits.forEach(function (e) {
+        var a = document.createElement('a');
+        a.className = 'tgr-i';
+        a.href = e.h;
+        var k = document.createElement('span'); k.className = 'k'; k.textContent = e.k;
+        var t = document.createElement('span'); t.className = 't'; t.textContent = e.t;
+        a.appendChild(k); a.appendChild(t);
+        if (e.lv) {
+          var l = document.createElement('span'); l.className = 'lv'; l.textContent = e.lv;
+          a.appendChild(l);
+        }
+        list.appendChild(a);
+      });
+    }
+    box.hidden = false;
+  }
+
+  function read() {
+    var m = /^#tag=([\s\S]+)$/.exec(location.hash);
+    if (!m) { box.hidden = true; return; }
+    var tag;
+    try { tag = decodeURIComponent(m[1]); } catch (e) { tag = m[1]; }
+    show(tag);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  window.addEventListener('hashchange', read);
+  read();
+})();
+</script>
+</div>
+
+<footer class="statusbar">
+  <span class="sb"><span class="led"></span>连接稳定</span>
+  <span class="sb">节点 FOUND-07</span>
+  <span class="sb">加密 AES-256</span>
+  <span class="sb" id="sbPage">当前视图：标签索引</span>
+  <span class="spacer"></span>
+  
+  <span class="cursor"></span>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

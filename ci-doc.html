@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>混沌分裂者 · 【文档标题】</title>
+<link rel="stylesheet" href="assets/css/ci.css">
+<!--
+  ============================================================
+  混沌分裂者 版式
+  ------------------------------------------------------------
+  这台终端和基金会是同一批货，只是被用坏了 —— 而且它正在烧。
+
+    · 样式表：assets/css/ci.css
+    · 主色：橙 #ff7a18 → 黄 #ffc21a
+    · 没有字段表 —— 这一族的正文是纯文字
+    · CRT：扫描线 + 暗角 + 明灭 + 游走亮带（.ci-crt）
+    · 火星：.ci-embers，纯 CSS 两层不同速度往上飘
+    · 装饰：顶边烧灼线、左侧刻度轨、纸面暗纹、分隔处的发光菱形
+
+  写法：
+      <p>普通段落</p>
+      <div class="ci-quote">引文</div>
+      <div class="ci-break"></div>      分段用的发光菱形
+      <strong>危险黄</strong>　<em>变灰</em>
+
+  模板占位：搜「【占位】」
+  ============================================================
+-->
+</head>
+<body class="ci">
+
+<!-- 火星 -->
+<div class="ci-embers" aria-hidden="true"></div>
+<!-- CRT -->
+<div class="ci-crt" aria-hidden="true"></div>
+
+<main class="ci-doc">
+  <div class="ci-frame">
+
+    <div class="ci-mast">
+      <span class="spark" aria-hidden="true"></span>
+      <span>CHAOS INSURGENCY</span>
+      <span class="zh">混沌分裂者</span>
+      <span class="sn">NO. ██-██</span>
+    </div>
+
+    <h1 class="ci-title">【占位】文档标题</h1>
+    <div class="ci-sub">【占位】副标题 / ENGLISH TITLE</div>
+
+    <div class="ci-meta">
+      <span>来源 <b>【占位】</b></span>
+      <span>日期 <b>██/██/████</b></span>
+      <span>密级 <b>【占位】</b></span>
+    </div>
+
+    <div class="ci-body">
+
+      <p><span class="ph">【占位】正文。纯文字，<code>max-width</code> 控制在 66 个字符宽，一行不会太长。</span></p>
+
+      <p><span class="ph">【占位】需要强调的用 <strong>加粗</strong>，会变成火焰黄；想压低语气就用 <em>斜体</em>，会变灰。</span></p>
+
+      <div class="ci-quote">
+        <span class="ph">【占位】引文放这里 —— 从别处抄来的一段，或者谁说过的话。</span>
+      </div>
+
+      <p><span class="ph">【占位】继续。所有在场的人都记得那天下午，云压得很低，无线电里只有电流声。</span></p>
+
+      <div class="ci-break"></div>
+
+      <p><span class="ph">【占位】菱形之后是新的一段。需要分段的地方就插一个 .ci-break。</span></p>
+
+    </div>
+
+    <div class="ci-foot">
+      <div class="tags">
+        <span>[混沌分裂者]</span>
+      </div>
+      <div class="by">本文作者：【占位】</div>
+    </div>
+
+  </div>
+</main>
+
+<div class="ci-back">
+  <a href="foundation.html">← 返回主页</a>
+</div>
+
+</body>
+</html>

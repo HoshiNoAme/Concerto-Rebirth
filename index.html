@@ -16,7 +16,7 @@
   · 点「搜索」按钮 → 跳转 bing.com
   · 收藏栏两个页面：
       ① 基金会资料终端 → foundation.html
-      ② 待建页面       → 还没做，不可点
+      ② 异常项目列表   → archive.html
   · 单文件、零依赖、离线可用
   ============================================================
 -->
@@ -301,7 +301,7 @@ a.tile:hover{
     <div class="bookmarks">
       <span class="lbl">收藏</span>
       <a class="bm" href="foundation.html" data-url="foundation.html"><span class="star" aria-hidden="true">★</span>基金会资料终端</a>
-      <span class="bm disabled" title="这个页面还没做"><span class="star" aria-hidden="true">☆</span>待建页面<em>待建</em></span>
+        <a class="bm" href="archive.html" data-url="archive.html"><span class="star" aria-hidden="true">★</span>异常项目列表</a>
     </div>
 
     <!-- 视口：新标签页 -->
@@ -324,14 +324,14 @@ a.tile:hover{
             </span>
           </a>
 
-          <div class="tile disabled" title="这个页面还没做">
-            <span class="ico" aria-hidden="true">☆</span>
-            <span class="body">
-              <span class="t">待建页面<span class="tag-todo">待建</span></span>
-              <span class="d">第二个收藏，之后再补内容。做好后把这一块换成链接即可。</span>
-              <span class="u">——</span>
-            </span>
-          </div>
+        <a class="tile" href="archive.html" data-url="archive.html">
+          <span class="ico" aria-hidden="true">★</span>
+          <span class="body">
+            <span class="t">异常项目列表</span>
+            <span class="d">全部条目，按等级筛选，卡片带摘要。</span>
+            <span class="u">archive.html</span>
+          </span>
+        </a>
         </div>
       </div>
     </div>

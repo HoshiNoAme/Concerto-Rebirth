@@ -46,37 +46,16 @@
       <a class="nav-item active" href="archive.html"><span class="br">├──</span><span class="lb">异常项目列表</span></a>
       <a class="nav-item" href="personnel.html"><span class="br">├──</span><span class="lb">相关人员档案</span></a>
       <a class="nav-item" href="a11.html"><span class="br">├──</span><span class="lb">安保设施</span></a>
-      <a class="nav-item" href="tech.html"><span class="br">└──</span><span class="lb">技术与协议</span></a>
-    </nav>
-
-    <nav class="nav-group">
-      <h4>关于本页</h4>
-      <div class="panel"><div class="panel-b" style="font-size:11.5px;color:var(--fg-dim);line-height:1.7;">
-        这是<b style="color:var(--fg);">版式演示</b>，正文均为占位文本。<br>
-        树中<b>变暗</b>的页面还没做（标 TODO），其余可直接点开。
-      </div></div>
-    </nav>
+      <a class="nav-item" href="tech.html"><span class="br">├──</span><span class="lb">技术与协议</span></a>
+      <a class="nav-item" href="art.html"><span class="br">├──</span><span class="lb">其他艺术作品</span></a>
+      <a class="nav-item" href="tags.html"><span class="br">└──</span><span class="lb">标签索引</span></a>
+    
+  </nav>
   </aside>
 
   <main>
     <section class="page active" data-page="archive">
       <div class="crumbs">主页：foundation / <b>异常项目列表</b></div>
-
-      <div class="filters">
-        <div class="search">
-          <span style="color:var(--fg-mute)">⌕</span>
-          <input type="text" placeholder="检索编号 / 名称 / 标签…（版式占位，未接搜索）">
-        </div>
-        <div class="chips">
-          <button class="chip-btn on">全部</button>
-          <button class="chip-btn">Safe</button>
-          <button class="chip-btn">Euclid</button>
-          <button class="chip-btn">Keter</button>
-          <button class="chip-btn">Thaumiel</button>
-        </div>
-        <button class="btn">排序：编号 ↑</button>
-        <button class="btn">视图：卡片</button>
-      </div>
 
       <div class="arch-grid">
         <!-- 真实条目 -->
@@ -128,6 +107,13 @@
           <div class="nm">幻境</div>
           <div class="ex">所有概念与记忆的存放之处。浅层稳定区近乎欧几里得空间，深层则非欧、休谟指数无法测量；已探明五个子空间。</div>
           <div class="tags"><span class="tag">#空间</span><span class="tag">#概念</span><span class="tag">#9261</span></div>
+        </a>
+
+        <a class="acard" href="scp9644.html">
+          <div class="h"><span class="no">SCP-9644</span><span class="tag keter" style="margin-left:auto">KETER</span></div>
+          <div class="nm">苦难笼</div>
+          <div class="ex">一条时间线的名字，也是一道伤口。它从被排除在时间线之外的异常里长出来，正沿着因果往里钻；拦住它的是“织机”造出的那条空时间线。</div>
+          <div class="tags"><span class="tag">#苦难笼</span><span class="tag">#主线</span><span class="tag">#模因</span></div>
         </a>
 
         <a class="acard" href="scp9644b1.html">
@@ -218,24 +204,26 @@
 
         <!-- SCP-001：整行贯通的特大卡片（grid-column:1/-1），永远排在最下面 -->
         <a class="acard acard-feature" href="scp001.html">
-          <div class="mark" aria-hidden="true">−1</div>
+          <div class="mark" aria-hidden="true">01</div>
           <div class="h">
             <span class="no">SCP-001</span>
-            <span class="tag" style="color:var(--c-keter)">−1 禁阅</span>
-            <span class="nm">虚无的新生，存在的终焉</span>
+            <span class="tag" style="color:var(--c-keter)">KETER</span>
+            <span class="tag" style="color:var(--c-apolly)">APOLLYON</span>
+            <span class="nm">暴雨</span>
           </div>
           <div class="ex">
-            代号「VesperHoshiNoAme 的提案-RAIN」。该档案依据织机计划　上议会命令已被永久禁止编辑和查阅，权限等级设为 −1。
-            对本档案的查阅请求不会被处理；已经读过的人，请自行确认你还记得多少。
+            时间线在一定条件下启动的自我清洗程序。在绝大部分有意识个体的认知中表现为降雨，积水深度固定为 2cm，
+            雨水超疏水、不可浸润 —— 那不是水，是带认知滤镜的概念流。无法阻止，无法延缓。
+            附录是从被「复乐园」杀死的人脑里抠出来的九行字，藏在纸上，得自己划出来。
           </div>
-          <div class="tags"><span class="tag">#原创</span><span class="tag">#001</span><span class="tag">#神性</span><span class="tag">#暴雨</span></div>
+          <div class="tags"><span class="tag">#原创</span><span class="tag">#001</span><span class="tag">#神性</span><span class="tag">#宇宙恐怖</span><span class="tag">#暴雨</span></div>
         </a>
       </div>
 
       <div class="pager">
         <span class="pg">‹</span>
         <span class="pg on">1</span>
-        <span style="margin-left:12px;color:var(--fg-mute)">共 016 条</span>
+        <span style="margin-left:12px;color:var(--fg-mute)">共 017 条</span>
       </div>
     </section>
   </main>
@@ -247,7 +235,7 @@
   <span class="sb">加密 AES-256</span>
   <span class="sb" id="sbPage">当前视图：异常项目列表</span>
   <span class="spacer"></span>
-  <span class="sb">［版式演示 占位内容］</span>
+  
   <span class="cursor"></span>
 </footer>
 

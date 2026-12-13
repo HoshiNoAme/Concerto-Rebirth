@@ -8,6 +8,8 @@
    ============================================================ */
 
 :root{
+  /* 隐藏文字：颜色≈底色，选中才看得见 */
+  --ghost:#0b0d10; --ghost-fg:#ffffff; --ghost-hl:rgba(255,75,75,.28);
   --bg:       #07080a;
   --panel:    #0f1114;
   --panel-2:  #15181c;
@@ -21,6 +23,22 @@
   --mono:     "Cascadia Mono",ui-monospace,SFMono-Regular,Consolas,"Courier New",monospace;
   --sans:     "Segoe UI",system-ui,-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
 }
+
+/* ============================================================
+   隐藏文字 .ghost —— 语法 +-文字-+
+   ------------------------------------------------------------
+   颜色和底色几乎一样，平铺看不出来；用鼠标拖选，选区一盖上去就显形。
+   刻意不用 transparent：透明的话选中了也还是看不见。
+   ============================================================ */
+.ghost{
+  color:var(--ghost, transparent);
+  background:transparent;
+}
+.ghost::selection{
+  color:var(--ghost-fg, #d6ffe8);
+  background:var(--ghost-hl, rgba(92,255,157,.32));
+}
+
 
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}

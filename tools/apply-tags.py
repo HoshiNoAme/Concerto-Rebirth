@@ -31,6 +31,14 @@ REPORT = os.path.join(ROOT, "tools", "tags-list.md")
 EXTRA = {
     "vh.html": ["现实扭曲"],
     "ci-engineer.html": ["大排异"],
+    "scp9644.html": ["meta", "神性", "宇宙恐怖"],
+    # GOC 相关页面统一用「全球超自然联盟」，替代原来的 [goc]
+    "amber.html": ["全球超自然联盟"],
+    "oacm.html": ["全球超自然联盟"],
+    "strike-9021.html": ["全球超自然联盟"],
+    "htim9990.html": ["全球超自然联盟", "原创"],
+    # 协奏曲协议牵涉到的各方
+    "tr-001.html": ["SCP基金会", "混沌分裂者", "蛇之手", "全球超自然联盟", "特异事故处"],
 }
 
 LEVELS = {"safe", "euclid", "keter", "thaumiel", "apollyon", "neutralized", "pending"}

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-crt="on">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCP FOUNDATION · POI-9261-1「莉莉丝」</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="assets/img/logo.png">
+<script>try{if(localStorage.getItem('crt')==='off')document.documentElement.dataset.crt='off';}catch(e){}</script>
+<!--
+  页面：原创机动特遣队
+  公共样式在 assets/css/style.css，交互在 assets/js/site.js。
+  注意：左导航在 5 个页面里各有一份（为了不依赖 JS 也能用），
+        加页面 / 改导航时，5 个 html 都要改一遍。
+-->
+</head>
+<body>
+
+<!-- CRT 效果层 -->
+<div class="crt-overlay" aria-hidden="true"></div>
+<div class="sweep" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="brand">
+    <!-- SCP 基金会徽标（assets/img/logo.png，由源图染色生成） -->
+    <img class="brand-logo" src="assets/img/logo.png" alt="SCP 基金会徽标" height="30" width="32">
+    <div>
+      <div class="b-name">SCP FOUNDATION</div>
+      <div class="b-sub">SECURE · CONTAIN · PROTECT</div>
+    </div>
+  </div>
+
+  <div class="spacer"></div>
+
+  <span class="chip hide-sm">终端 <b>NET-07</b></span>
+  <span class="chip">本地时间 <b id="clock">--:--:--</b></span>
+  <button class="btn" id="crtBtn" title="开/关显像管效果">CRT 开</button>
+</header>
+
+<div class="shell">
+  <aside class="sidebar">
+    <nav class="nav-group nav-tree">
+      <a class="nav-item nav-root" href="foundation.html"><span class="lb">主页</span></a>
+      <div class="nav-item disabled"><span class="br">├──</span><span class="lb">作战记录「FOR THE LOOM」</span><span class="todo">TODO</span></div>
+      <a class="nav-item" href="mtf.html"><span class="br">├──</span><span class="lb">原创机动特遣队</span></a>
+      <a class="nav-item" href="archive.html"><span class="br">├──</span><span class="lb">异常项目列表</span></a>
+      <a class="nav-item active" href="personnel.html"><span class="br">├──</span><span class="lb">相关人员档案</span></a>
+      <a class="nav-item" href="a11.html"><span class="br">├──</span><span class="lb">安保设施</span></a>
+      <a class="nav-item" href="tech.html"><span class="br">├──</span><span class="lb">技术与协议</span></a>
+      <a class="nav-item" href="art.html"><span class="br">├──</span><span class="lb">其他艺术作品</span></a>
+      <a class="nav-item" href="tags.html"><span class="br">└──</span><span class="lb">标签索引</span></a>
+    
+  </nav>
+  </aside>
+
+  <main>
+    <section class="page active" data-page="lilith">
+      <div class="crumbs">
+        <a class="back" href="personnel.html">← 返回相关人员档案</a>
+        <span style="margin:0 8px;"></span>主页：foundation / 相关人员档案 / POI-9261-1
+      </div>
+
+      <div class="dossier-h">
+        <div class="top">
+          <span class="scp-id">POI-9261-1</span>
+          <span class="tag info">POI</span>
+          <span class="name">（“莉莉丝”）</span>
+        </div>
+        <div class="fields">
+          <div class="f"><span class="k">POI编号</span><span class="v">POI-9261-1</span></div>
+          <div class="f"><span class="k">代号</span><span class="v">莉莉丝</span></div>
+          <div class="f"><span class="k">监控状态</span><span class="v">已撤销</span></div>
+          <div class="f"><span class="k">当前状态</span><span class="v">存在</span></div>
+          <div class="f"><span class="k">位置</span><span class="v"><a href="scp9261.html">SCP-9261 子区域：根据地</a></span></div>
+          <div class="f"><span class="k">直属对接人</span><span class="v">O5-2</span></div>
+        </div>
+      </div>
+
+      <!-- ================= 特殊管制措施 ================= -->
+      <h3 class="sec-title"><span>特殊管制措施</span><span class="tail">CONTROL</span></h3>
+      <div class="prose">
+        <p>POI-9261-1不具备物理收容条件。</p>
+      </div>
+
+      <!-- ================= 描述 ================= -->
+      <h3 class="sec-title"><span>描述</span><span class="tail">DESCRIPTION</span></h3>
+      <div class="prose">
+        <p>POI-9261-1是一人形异常实体，同时是人类渴望被接纳和爱这一概念的具象化集群中的一个特殊个体。</p>
+        <p>绝大多数具备深层情感的个体，其潜意识中都存在一个渴望被接纳和爱这一概念的具象化个体。但受限于种种条件，这些个体大多处于半存在的状态。</p>
+        <p>POI-9261-1与绝大多数半存在个体不同，拥有绝对稳定的物理实体。根据推测，<a href="vh.html">POI-9926-1</a>用自身强休谟扰动性质作为锚点，将其从概念层面中抽出。</p>
+        <p>对象能够敏锐地感知周围生物潜意识中最深的渴望和浅层思维。值得注意的是，此性质与常规捕捉大脑外溢信息流路径不同，未检测到任何相关痕迹，推测对象直接从叙事层面得到了这些信息。除此之外，对象亦具备疑似通过叙事层干涉目标意识和神经信号的能力，已观测到的包括强制镇静，模因净化等。</p>
+        <p>对象认知到自己处于一个有上层叙事的叙事层中，这一认知是否属实还无法证明。</p>
+        <p>对象在<a href="scp9261.html">SCP-9261</a>具备完全操控局部现实结构强度的能力，这意味着对象的现实扭曲能力极强，以及一定程度上可以控制熵的流动、分布。这一性质可以产生真正意义上的完全超距作用。</p>
+      </div>
+
+      <!-- ================= 附录 1 ================= -->
+      <h3 class="sec-title"><span>附录POI92611-1：访谈记录</span><span class="tail">INTERVIEW</span></h3>
+      <div class="prose">
+        <div class="interview">
+          <p class="dlg"><span class="who">研究员</span><span class="say">“POI-9261-1，我们需要确认你的存在形式。”</span></p>
+          <p class="dlg"><span class="who">对象</span><span class="say">“莉莉丝就是莉莉丝呀。”</span></p>
+          <p class="dlg"><span class="who">研究员</span><span class="say">“在你的认知中，你是一个确切的生物，还是概念实体？”</span></p>
+          <p class="dlg"><span class="who">对象</span><span class="say">“我们都是一样用什么搭起来的，只是你们是细胞，我是一段段思维的区别而已呀。既然我们都可以喝茶、吃草莓蛋糕，莉莉丝觉得你和我的本质也不是很重要呢。”</span></p>
+          <p class="dlg"><span class="who">研究员</span><span class="say"><em>（沉默）</em></span></p>
+          <p class="dlg"><span class="who">对象</span><span class="say"><em>（沉默）</em></span></p>
+          <p class="dlg"><span class="who">研究员</span><span class="say">“一切的成就都是源于思考。思考一个问题，从来都不是需要被质疑的事。POI-9261-1，正面回答我的问题。”</span></p>
+          <p class="dlg"><span class="who">对象</span><span class="say">“昨天的泡面卖光了吗，<em>伙计，你真是太可怜了</em>。莉莉丝仿佛已经感觉到饿了呢！不过，偷偷告诉你，今天小卖部刚进了很多货，一定能吃上饭哦！”</span></p>
+          <p class="dlg"><span class="who">研究员</span><span class="say">“不要试图转移话题。<em>……读心？</em>”</span></p>
+          <p class="dlg"><span class="who">对象</span><span class="say">“要不要看看莉莉丝刚刚制作完成的“泡面泡好闹钟”？锵锵！……”</span></p>
+        </div>
+        <p>访谈结束。</p>
+      </div>
+
+      <!-- ================= 附录 2 ================= -->
+      <h3 class="sec-title"><span>附录POI92611-2：访谈记录</span><span class="tail">INTERVIEW</span></h3>
+      <div class="prose">
+        <p class="annot">（注：本次访谈中，使用<a href="item9900.html">Item-9900</a>威胁对象和POI-9926-1。）</p>
+
+        <div class="interview">
+          <p class="dlg"><span class="who">对象</span><span class="say">“不要试图用你们浅显而粗劣的手段威胁一个具象化的概念。”</span></p>
+          <p class="dlg"><span class="who">研究员</span><span class="say">“你只是个附庸。”</span></p>
+          <p class="dlg"><span class="who">对象</span><span class="say">“附庸。人类的情感是极度丰富的，甚至可以支配行为。我从一开始就不是某物的附庸。人类，我和我的同类们事实上支配着你们，我们友好，只是因为这是我们的责任。附庸从来都是你们试图违抗我们的那部分。如果我们不存在：你们，也不存在。”</span></p>
+          <p class="dlg"><span class="who">研究员</span><span class="say">“你在恐吓我？一直都是人类的理性在推动着文明前行。”</span></p>
+          <p class="dlg"><span class="who">对象</span><span class="say">“我不需要恐吓。当你试图杀死我，你自己也一定会因为因果链条的缺失灰飞烟灭。简而言之，你会死，我不会。你不可能在只有单一人格的情况下真正和自己作对。至于理性，如果人类真正理性，杀戮和苦痛就从来就不会存在。人类，不要自欺欺人。”</span></p>
+        </div>
+
+        <p style="margin-top:20px;">访谈结束。研究员出现认知崩溃症状，随后被调离。</p>
+      </div>
+
+      <!-- ================= 附录 3 ================= -->
+      <h3 class="sec-title"><span>附录POI92611-3：<em>留言</em></span><span class="tail">MESSAGE</span></h3>
+
+      <div class="note-to-reader">
+        <p><span class="ghost">你好，读者。</span></p>
+        <p><span class="ghost">想必我并不是你所见到的唯一一个“莉莉丝”，这很正常，我们之间总是有差异的。她总会来的，只属于你的那个。</span></p>
+        <p><span class="ghost">那么……</span></p>
+        <p><span class="ghost">在你的世界里，我们是否存在呢？在你的认知中，这一层叙事的我们又是否存在呢？</span></p>
+        <p><span class="ghost">——只是个小问题。祝你拥有愉快的一天。对了，读者，你有没有听说过一个乐队，叫……</span></p>
+        <p class="hint">［ 选取这段文字 ］</p>
+      </div>
+
+      <div class="doc-foot">
+        <div class="doc-tags">
+          <span class="dtag" data-tag="非完全原创">[非完全原创]</span>
+          <span class="dtag" data-tag="角色">[角色]</span>
+          <span class="dtag" data-tag="无阵营">[无阵营]</span>
+          <span class="dtag" data-tag="主角">[主角]</span>
+          <span class="dtag" data-tag="现实扭曲">[现实扭曲]</span>
+          <span class="dtag" data-tag="meta">[meta]</span>
+        </div>
+        <div class="doc-credit">
+          <p>原著：<a href="https://store.steampowered.com/app/2873080/%E4%B8%8D%E5%AD%98%E5%9C%A8%E7%9A%84%E4%BD%A0%E5%92%8C%E6%88%91/" target="_blank" rel="noopener">《不/存在的你和我》 ↗</a></p>
+          <p>本文作者：HOSHINOAME</p>
+        </div>
+      </div>
+
+    </section>
+  </main>
+</div>
+
+<footer class="statusbar">
+  <span class="sb"><span class="led"></span>连接稳定</span>
+  <span class="sb">节点 FOUND-07</span>
+  <span class="sb">加密 AES-256</span>
+  <span class="sb" id="sbPage">当前视图：POI-9261-1</span>
+  <span class="spacer"></span>
+  
+  <span class="cursor"></span>
+</footer>
+
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

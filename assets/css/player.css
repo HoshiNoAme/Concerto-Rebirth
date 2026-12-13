@@ -1,0 +1,219 @@
+/* ============================================================
+   5.18 老式接收机播放器（art.html 的「截获的无线电频段」）
+   ------------------------------------------------------------
+   .deck      机箱：金属渐变 + 四角螺丝 + 内阴影
+   .screen    显像管屏：canvas 示波器 + 扫描线 + 荧光辉光
+   .reels     两个磁带轮，播放时转
+   .vu        电平条，跟着音量跑
+   全部按 --fg 那套绿色走，跟站内其它页面同一套配色。
+   ============================================================ */
+.deck{
+  position:relative;
+  margin-top:22px;
+  padding:14px 18px 18px;
+  border:1px solid var(--line);
+  border-radius:4px;
+  background:
+    linear-gradient(180deg, #22322a 0%, #16221b 38%, #101a15 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(146,255,193,.20),
+    inset 0 -1px 0 rgba(0,0,0,.6),
+    0 0 0 1px rgba(92,255,157,.14),
+    0 18px 40px rgba(0,0,0,.5);
+}
+/* 四角螺丝 */
+.deck .screw{
+  position:absolute;width:7px;height:7px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%, #3d4a42, #101713 70%);
+  box-shadow:inset 0 0 0 1px rgba(140,255,190,.12), 0 1px 1px rgba(0,0,0,.6);
+}
+.deck .screw.tl{left:7px;top:7px;}
+.deck .screw.tr{right:7px;top:7px;}
+.deck .screw.bl{left:7px;bottom:7px;}
+.deck .screw.br{right:7px;bottom:7px;}
+
+/* 顶部铭牌行 */
+.deck-top{
+  display:flex;align-items:center;gap:12px;
+  padding:0 6px 10px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.24em;
+  color:var(--fg-dim);
+  border-bottom:1px solid var(--line-soft);
+}
+.deck-top .led{
+  width:7px;height:7px;border-radius:50%;flex:none;
+  background:var(--c-keter);
+  box-shadow:0 0 8px rgba(255,107,107,.7);
+}
+.deck:not(.playing) .deck-top .led{background:#2c3a32;box-shadow:none;}
+.deck-top .ch{margin-left:auto;}
+.deck-top .tm{color:var(--fg-dim);letter-spacing:.12em;}
+
+/* ---------------- 机身 ---------------- */
+.deck-body{
+  display:flex;align-items:center;gap:20px;
+  padding:16px 6px 4px;
+}
+
+/* 磁带轮 */
+.reels{display:flex;gap:10px;flex:none;}
+.reel{
+  position:relative;width:46px;height:46px;border-radius:50%;
+  background:
+    radial-gradient(circle, #0a100c 0 26%, transparent 27%),
+    conic-gradient(from 0deg,
+      rgba(92,255,157,.75) 0 9deg, transparent 9deg 60deg,
+      rgba(92,255,157,.75) 60deg 69deg, transparent 69deg 120deg,
+      rgba(92,255,157,.75) 120deg 129deg, transparent 129deg 180deg,
+      rgba(92,255,157,.75) 180deg 189deg, transparent 189deg 240deg,
+      rgba(92,255,157,.75) 240deg 249deg, transparent 249deg 300deg,
+      rgba(92,255,157,.75) 300deg 309deg, transparent 309deg 360deg),
+    radial-gradient(circle, #14201a 0 30%, #0c130f 31% 100%);
+  box-shadow:inset 0 0 0 1px rgba(92,255,157,.5), inset 0 0 14px rgba(0,0,0,.6),
+    0 0 12px rgba(92,255,157,.14);
+}
+.reel::after{
+  content:"";position:absolute;inset:6px;border-radius:50%;
+  border:1px solid rgba(92,255,157,.14);
+}
+.deck.playing .reel{animation:reel 3.2s linear infinite;}
+.deck.playing .reel:nth-child(2){animation-duration:2.6s;}
+@keyframes reel{to{transform:rotate(360deg);}}
+
+/* 显像管屏 */
+.screen{
+  position:relative;flex:1;min-width:0;
+  height:132px;
+  border-radius:6px;
+  overflow:hidden;
+  background:radial-gradient(120% 130% at 50% 40%, #06140d, #030a07 75%);
+  box-shadow:
+    inset 0 0 0 2px #0a1310,
+    inset 0 0 30px rgba(92,255,157,.10),
+    inset 0 0 70px rgba(0,0,0,.9),
+    0 0 0 1px rgba(92,255,157,.16);
+}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;}
+.screen .txt{
+  position:absolute;left:14px;top:11px;right:14px;
+  pointer-events:none;
+}
+.screen .t1{
+  font-family:var(--mono);font-size:13px;letter-spacing:.16em;
+  color:var(--fg-bright);
+  text-shadow:0 0 10px rgba(92,255,157,.75);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+.screen .t2{
+  margin-top:5px;
+  font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+  color:rgba(92,255,157,.55);
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+/* 扫描线 + 屏幕弧面高光 */
+.screen .scan{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(0deg, rgba(0,0,0,.32) 0 1px, transparent 1px 3px),
+    radial-gradient(120% 80% at 50% 0%, rgba(255,255,255,.05), transparent 60%);
+  mix-blend-mode:multiply;
+}
+
+/* ---------------- 控制区 ---------------- */
+.deck-ctrl{
+  display:flex;align-items:center;gap:18px;
+  margin-top:14px;padding:12px 8px 0;
+  border-top:1px solid var(--line-soft);
+}
+
+/* 电平条 */
+.vu{display:flex;align-items:flex-end;gap:3px;height:26px;flex:none;}
+.vu i{
+  display:block;width:5px;height:100%;
+  background:linear-gradient(180deg, var(--fg) 0%, rgba(92,255,157,.25) 100%);
+  transform-origin:bottom;
+  transform:scaleY(.3);
+  transition:transform .08s linear;
+  border-radius:1px;
+}
+.vu i:nth-child(n+9){background:linear-gradient(180deg, var(--c-keter), rgba(255,107,107,.25) 100%);}
+
+/* 按键 */
+.btns{display:flex;gap:8px;margin-left:auto;}
+.btn{
+  font-family:var(--mono);font-size:12px;
+  padding:8px 14px;
+  color:var(--fg-dim);
+  background:linear-gradient(180deg,#1a2620,#0d1511);
+  border:1px solid var(--line);
+  border-radius:3px;
+  cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(146,255,193,.08), 0 2px 0 rgba(0,0,0,.5);
+  transition:.12s;
+}
+.btn:hover{color:var(--fg-bright);border-color:var(--line-hot);}
+.btn:active{transform:translateY(1px);box-shadow:inset 0 1px 4px rgba(0,0,0,.7);}
+.btn .lbl{
+  display:block;margin-top:4px;
+  font-size:8px;letter-spacing:.2em;color:var(--fg-mute);
+}
+.btn.play{color:var(--fg);border-color:rgba(92,255,157,.4);}
+.btn.play.on{color:#04120a;background:linear-gradient(180deg,var(--fg),#39c274);border-color:var(--fg);}
+
+/* 旋钮 */
+.knob{
+  flex:none;width:34px;height:34px;border-radius:50%;
+  background:
+    radial-gradient(circle at 34% 30%, #2b3a32, #0b120e 72%),
+    conic-gradient(from 200deg, rgba(92,255,157,.5) 0 40deg, transparent 40deg);
+  box-shadow:inset 0 0 0 1px rgba(92,255,157,.25), 0 2px 6px rgba(0,0,0,.6);
+  position:relative;
+}
+.knob::after{
+  content:"";position:absolute;left:50%;top:5px;
+  width:2px;height:12px;margin-left:-1px;
+  background:var(--fg);border-radius:1px;
+  box-shadow:0 0 6px rgba(92,255,157,.8);
+  transform:rotate(-35deg);transform-origin:50% 12px;
+}
+
+/* ---------------- 磁迹列表 ---------------- */
+.trk{list-style:none;margin:18px 0 0;padding:0;}
+.trk li + li{border-top:1px solid var(--line-soft);}
+.trk button{
+  display:flex;align-items:baseline;gap:14px;width:100%;
+  padding:12px 6px;
+  font-family:inherit;text-align:left;
+  background:none;border:0;cursor:pointer;
+  transition:.12s;
+}
+.trk button:hover{background:var(--panel);}
+.trk .no{
+  flex:none;width:30px;
+  font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--fg-mute);
+}
+.trk .tt{font-size:13.5px;color:var(--fg);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.trk .fq{
+  margin-left:auto;flex:none;
+  font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--fg-mute);
+}
+.trk button.on .tt{color:var(--fg-bright);text-shadow:var(--glow);}
+.trk button.on .no{color:var(--fg);}
+.trk button.on::before{
+  content:"";position:absolute;left:0;width:2px;height:100%;
+  background:var(--line-hot);
+}
+.trk button{position:relative;}
+
+@media (max-width:720px){
+  .deck-body{flex-wrap:wrap;}
+  .screen{height:110px;}
+  .reels{order:2;}
+  .screen{order:1;width:100%;flex:1 0 100%;}
+  .knob{display:none;}
+  .vu{height:18px;}
+  .trk .fq{display:none;}
+}
+@media (prefers-reduced-motion:reduce){
+  .deck.playing .reel{animation:none;}
+}

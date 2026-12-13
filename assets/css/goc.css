@@ -17,6 +17,8 @@
    ============================================================ */
 
 :root{
+  /* 隐藏文字：颜色≈底色，选中才看得见 */
+  --ghost:#ffffff; --ghost-fg:#ffffff; --ghost-hl:rgba(20,65,140,.88);
   --goc-blue:   #14418c;
   --goc-blue-2: #2e6fc0;
   --goc-blue-3: #5b92e4;
@@ -32,6 +34,22 @@
   --goc-mono:   "Cascadia Mono",ui-monospace,Consolas,"Courier New",monospace;
   --goc-sans:   "Segoe UI",system-ui,-apple-system,"Microsoft YaHei","PingFang SC",sans-serif;
 }
+
+/* ============================================================
+   隐藏文字 .ghost —— 语法 +-文字-+
+   ------------------------------------------------------------
+   颜色和底色几乎一样，平铺看不出来；用鼠标拖选，选区一盖上去就显形。
+   刻意不用 transparent：透明的话选中了也还是看不见。
+   ============================================================ */
+.ghost{
+  color:var(--ghost, transparent);
+  background:transparent;
+}
+.ghost::selection{
+  color:var(--ghost-fg, #d6ffe8);
+  background:var(--ghost-hl, rgba(92,255,157,.32));
+}
+
 
 *{box-sizing:border-box;}
 html,body{margin:0;padding:0;}
@@ -432,4 +450,54 @@ body{
   position:absolute;left:2px;top:3px;
   width:auto;height:auto;background:none;
   color:var(--goc-line-2);font-size:12px;
+}
+
+/* ============================================================
+   诗体 / 颂词（附录里的那种分行文字）
+   ============================================================ */
+.psalm{
+  margin:24px 0 0;
+  padding:26px 28px 24px;
+  border:1px solid var(--goc-line);
+  border-top:3px solid var(--goc-blue);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 27px, rgba(20,65,140,.04) 27px 28px),
+    var(--goc-pale);
+  text-align:center;
+}
+.psalm p{
+  margin:0;
+  font-size:14.5px;line-height:2.35;
+  color:var(--goc-ink-2);
+  letter-spacing:.04em;
+}
+.psalm p.gap{margin-top:14px;}
+.psalm p.loud{
+  margin-top:16px;
+  font-size:16px;letter-spacing:.12em;
+  color:var(--goc-blue);
+  font-weight:650;
+}
+.psalm .attr{
+  display:block;margin-top:20px;
+  font-family:var(--goc-mono);font-size:10px;letter-spacing:.24em;
+  color:var(--goc-ink-3);
+}
+
+/* 三个字段的小表（名称 / 库存 / 代号） */
+.mini{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:1px;background:var(--goc-line);
+  border:1px solid var(--goc-line);
+  margin-top:18px;
+}
+.mini > div{background:#fff;padding:13px 16px;}
+.mini .k{
+  font-family:var(--goc-mono);font-size:9.5px;letter-spacing:.2em;color:var(--goc-ink-3);
+}
+.mini .v{margin-top:6px;font-size:14px;color:var(--goc-ink);}
+.mini .v.hot{color:var(--goc-red);}
+
+@media (max-width:660px){
+  .mini{grid-template-columns:1fr;}
 }

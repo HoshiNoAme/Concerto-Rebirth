@@ -10,6 +10,8 @@
    ============================================================ */
 
 :root{
+  /* 隐藏文字：颜色≈底色，选中才看得见 */
+  --ghost:#ece7db; --ghost-fg:#f8f3e6; --ghost-hl:rgba(74,58,26,.88);
   --u-paper:#ece7db;
   --u-paper-2:#e4dece;
   --u-ink:#1b1a17;
@@ -22,6 +24,22 @@
   --u-dark:#171614;
   --u-dark-2:#232019;
 }
+
+/* ============================================================
+   隐藏文字 .ghost —— 语法 +-文字-+
+   ------------------------------------------------------------
+   颜色和底色几乎一样，平铺看不出来；用鼠标拖选，选区一盖上去就显形。
+   刻意不用 transparent：透明的话选中了也还是看不见。
+   ============================================================ */
+.ghost{
+  color:var(--ghost, transparent);
+  background:transparent;
+}
+.ghost::selection{
+  color:var(--ghost-fg, #d6ffe8);
+  background:var(--ghost-hl, rgba(92,255,157,.32));
+}
+
 
 *{box-sizing:border-box;}
 html{-webkit-text-size-adjust:100%;}
